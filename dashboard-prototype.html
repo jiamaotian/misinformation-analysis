@@ -93,6 +93,7 @@ body main .notes-lower{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);alig
 body main .notes-lower .rating-coverage .bar{grid-template-columns:minmax(0,1.7fr) minmax(60px,1fr) 64px;line-height:1.5;font-size:12px;gap:8px;margin:8px 0}
 body main .notes-lower .rating-coverage .bar>span:first-child{white-space:normal;overflow:visible}
 .rating-row{padding:14px 0;border-bottom:1px solid var(--border)}.rating-row:last-child{border:0}.rating-row h4{font-size:13px;margin:0 0 3px}.rating-count{color:var(--mute);font-size:12px;margin:0 0 8px}.rating-stack{display:flex;height:16px;background:#23334a;border-radius:4px;overflow:hidden}.rating-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0;font-size:11px}.rating-values dt{color:var(--mute);margin:0}.rating-values dd{font-size:14px;font-weight:650;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.labeled-topic-pie{display:block;width:100%;max-width:380px;margin:12px auto}.labeled-topic-pie text{font-size:16px;font-weight:650;fill:#102033}.labeled-topic-pie .outside-label{fill:var(--ink);font-size:15px}.labeled-topic-pie .leader{fill:none;stroke:var(--mute);stroke-width:1.2}.labeled-pie-legend{list-style:none;display:grid;gap:9px;padding:0;margin:12px 0 0}.labeled-pie-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:12px}.labeled-pie-legend .pie-swatch{width:10px;height:10px;border-radius:2px}.labeled-pie-legend strong{white-space:nowrap;font-variant-numeric:tabular-nums}.labeled-pie-legend small{display:block;color:var(--mute);font-weight:400}
 @media(max-width:950px){body main .notes-lower{grid-template-columns:1fr}}
 @media(max-width:480px){.volume-label{display:block}.volume-label strong{display:block;margin-top:3px}.rating-values{font-size:10px;gap:4px}.rating-values dd{font-size:13px}}
 </style>
@@ -236,6 +237,31 @@ function topicRow(i,r){
  const mid=Math.floor(hours.length/2),time=hours.length?+(hours.length%2?hours[mid]:(hours[mid-1]+hours[mid])/2).toFixed(2):null;
  return {i,label:labels[i],n:sum('n'),rated:sum('rated'),h:sum('h'),s:sum('s'),nh:sum('nh'),v:sum('v'),e:sum('e'),k:sum('k'),missing:sum('missing'),time,hours};
 }
+function topicPie(rows,n){
+ const colors=['#76bbff','#58d6bd','#f5bb71','#ef879d','#9f9af8','#5ad1ea','#c5dd79','#e6a2d7','#85a4fa'];
+ const point=(angle,radius)=>[160+Math.cos(angle)*radius,160+Math.sin(angle)*radius];
+ let angle=-Math.PI/2,paths='',texts='',small=[];
+ const positive=rows.filter(x=>x.n>0);
+ for(const x of positive){
+  const share=x.n/n,end=angle+share*2*Math.PI,mid=(angle+end)/2,color=colors[x.i%colors.length];
+  const a=point(angle,112),b=point(end,112),tip=escapeHTML(x.label+' · '+fmt(x.n)+' Notes · '+pct(x.n,n));
+  paths+=positive.length===1?'<circle cx="160" cy="160" r="112" fill="'+color+'"><title>'+tip+'</title></circle>':'<path d="M160 160 L'+a.join(' ')+' A112 112 0 '+(share>.5?1:0)+' 1 '+b.join(' ')+' Z" fill="'+color+'" stroke="var(--panel)" stroke-width="1.5"><title>'+tip+'</title></path>';
+  if(share>=.06){
+   const p=positive.length===1?[160,160]:point(mid,79);
+   texts+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle">'+pct(x.n,n)+'</text>';
+  }else small.push({x,mid,side:Math.cos(mid)>=0?1:-1,y:point(mid,134)[1]});
+  angle=end;
+ }
+ for(const side of [-1,1]){
+  const sideLabels=small.filter(x=>x.side===side).sort((a,b)=>a.y-b.y);
+  sideLabels.forEach((x,i)=>x.y=Math.max(16,i?sideLabels[i-1].y+22:16,x.y));
+  for(let i=sideLabels.length-1;i>=0;i--){const x=sideLabels[i];x.y=Math.min(304,i<sideLabels.length-1?sideLabels[i+1].y-22:304,x.y);const a=point(x.mid,113),b=point(x.mid,123),edge=side>0?277:43;
+   texts+='<path class="leader" d="M'+a.join(' ')+' L'+b.join(' ')+' L'+edge+' '+x.y+'"/><text class="outside-label" x="'+(edge+side*4)+'" y="'+x.y+'" text-anchor="'+(side>0?'start':'end')+'" dominant-baseline="middle">'+pct(x.x.n,n)+'</text>';
+  }
+ }
+ const legend=positive.map(x=>'<li><span class="pie-swatch" style="background:'+colors[x.i%colors.length]+'" aria-hidden="true"></span><span>'+escapeHTML(x.label)+'</span><strong>'+pct(x.n,n)+'<small>'+fmt(x.n)+' Notes</small></strong></li>').join('');
+ return '<svg class="labeled-topic-pie" viewBox="0 0 320 320" role="img" aria-label="Topic distribution: percentage of '+fmt(n)+' selected Notes"><title>Share of selected Notes by topic</title>'+paths+texts+'</svg><ul class="labeled-pie-legend" aria-label="Topic counts and percentages">'+legend+'</ul>';
+}
 function topicFindings(rows){
  const findings=[], rated=rows.filter(x=>x.v>0).sort((a,b)=>b.h/b.v-a.h/a.v);
  if(rated.length>1){
@@ -293,8 +319,7 @@ function notes(){
  const ranked=[...all].sort((a,b)=>(a.e?a.k/a.e:1)-(b.e?b.k/b.e:1));
  const list=ranked.map(x=>'<button class="priority-item" data-topic="'+x.i+'" aria-pressed="'+chosen.includes(x.i)+'"><span class="swatch"></span><span>'+escapeHTML(x.label)+'</span><small>'+pct(x.k,x.e)+' · '+(x.time===null?'N/A':x.time+' h')+'</small></button>').join('');
  const byVolume=[...visible].sort((a,b)=>b.n-a.n),byRating=[...visible].sort((a,b)=>(b.n?b.rated/b.n:-1)-(a.n?a.rated/a.n:-1));
- const maxVolume=Math.max(1,...byVolume.map(x=>x.n));
- const volume='<ol class="volume-bars" aria-label="Topics ranked by Note count">'+byVolume.map(x=>'<li><div class="volume-label"><span>'+escapeHTML(x.label)+'</span><strong>'+fmt(x.n)+' <small>('+pct(x.n,nVisible)+')</small></strong></div><div class="track" aria-hidden="true">'+fill(x.n/maxVolume*100)+'</div></li>').join('')+'</ol>';
+ const volume=topicPie(byVolume,nVisible);
  const ratingCoverage=byRating.map(x=>bar(x.label,fill(x.n?x.rated/x.n*100:0,'green'),pct(x.rated,x.n),fmt(x.rated)+' Notes with usable ratings / '+fmt(x.n)+' Notes; '+fmt(x.n-x.rated)+' without a usable rating')).join('');
  const byHelpful=[...visible].sort((a,b)=>(b.v?b.h/b.v:-1)-(a.v?a.h/a.v:-1));
  const ratings=byHelpful.map(x=>'<section class="rating-row"><h4>'+escapeHTML(x.label)+'</h4><p class="rating-count">'+fmt(x.v)+' valid ratings</p><div class="rating-stack" aria-hidden="true">'+(x.v?fill(x.h/x.v*100,'green')+fill(x.s/x.v*100,'amber')+fill(x.nh/x.v*100,'pink'):'')+'</div><dl class="rating-values"><div><dt><i class="dot green" aria-hidden="true"></i>Helpful</dt><dd>'+pct(x.h,x.v)+'</dd></div><div><dt><i class="dot amber" aria-hidden="true"></i>Somewhat Helpful</dt><dd>'+pct(x.s,x.v)+'</dd></div><div><dt><i class="dot pink" aria-hidden="true"></i>Not Helpful</dt><dd>'+pct(x.nh,x.v)+'</dd></div></dl></section>').join('');
@@ -309,7 +334,7 @@ function notes(){
  </div>
  <div class="notes-lower">
   <div class="notes-lower-left">
-   <section class="panel"><h3>Which topics account for the most Notes?</h3><p class="notes-hint">Counts ranked from largest to smallest; every bar starts at zero. Percentages are shares of Notes in your topic selection.</p>${volume}</section>
+   <section class="panel"><h3>How are Notes distributed by topic?</h3><p class="notes-hint">Each slice shows a topic's share of Notes in your selection. Percentages appear on the pie; small slices use a label beside the slice. These are shares of Notes, not rating opinions.</p>${volume}</section>
    <section class="panel rating-coverage"><h3>Which topics receive usable ratings?</h3><p class="notes-hint">Percentage of each topic's Notes with at least one usable rating. Bars run from 0% to 100%; hover for counts.</p><div class="bars">${ratingCoverage}</div></section>
   </div>
   <section class="panel rating-followup"><h3>How do rating opinions differ by topic?</h3><p class="notes-hint">Shares of valid ratings, sorted by Helpful share. Each bar with ratings totals 100%; displayed percentages may differ slightly because of rounding. Notes with more ratings have more influence. These are contributor opinions, not system statuses.</p>${ratings}</section>
