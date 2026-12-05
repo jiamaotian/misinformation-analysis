@@ -2,9 +2,7 @@
 
 ## Final Community Notes Dashboard
 
-The final dashboard package includes the Streamlit entry point, both dashboard tabs, and the display data. From the repository root, install `requirements.txt` and run `python -m streamlit run main.py`. For Streamlit deployment, select the `clean-poying` branch and `main.py`.
-
-See the [English demo and acceptance guide](docs/FINAL_DEMO_GUIDE.en.md) for expected results, interactions, and checks. Full analysis tables and the original handoff archive remain local.
+The [Final Analysis folder](Final%20Analysis/) contains the dashboard, display data, English demo guide, and deployment instructions.
 
 Misinformation on Social Media - Module 6 data cleaning submission.
 

@@ -1,13 +1,13 @@
-"""Local final dashboard entry point: python -m streamlit run main.py."""
+"""Streamlit entry point: python -m streamlit run "Final Analysis/main.py"."""
 from pathlib import Path
 
 import streamlit as st
 
 
 ROOT = Path(__file__).resolve().parent
-HTML = ROOT / "docs/dashboard-prototype.html"
-BUNDLE = ROOT / "data/dashboard_handoff/final-analysis/outputs/dashboard_browser_data.js"
-SCRIPT_TAG = '<script src="../data/dashboard_handoff/final-analysis/outputs/dashboard_browser_data.js"></script>'
+HTML = ROOT / "dashboard-prototype.html"
+BUNDLE = ROOT / "dashboard_browser_data.js"
+SCRIPT_TAG = '<script src="dashboard_browser_data.js"></script>'
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
     if not BUNDLE.is_file():
         st.error("The final analysis data is not available in this local workspace.")
         st.info("Place the analysis handoff in data/dashboard_handoff/final-analysis/outputs, "
-                "then run: python build_dashboard_browser_data.py")
+                "then run the build_dashboard_browser_data.py script in Final Analysis")
         return
     html = HTML.read_text(encoding="utf-8")
     if html.count(SCRIPT_TAG) != 1:

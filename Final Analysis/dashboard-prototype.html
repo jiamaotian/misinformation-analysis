@@ -117,7 +117,7 @@ body main .explore-panel .priority-list{max-height:250px;overflow-y:auto}
 </section>
 <details class="scope"><summary>Data Scope and Validation</summary><p id="scopeData"></p><p>Requests count distinct posts within the selected feed after seven full days of follow-up. Feeds overlap and are not additive. A post with no supplied qualifying Note is an observed gap, not proof no Note exists on X.</p><p>Notes comparisons include classified Note text only. Ratings are cumulative snapshot opinions; the first system Helpful or Not Helpful status is a separate outcome. Missing or unusable status history and immature Notes are excluded from the seven-day completion denominator and reported separately. Time to first status is not publication time.</p><p>The Requests cutoff follows a teammate recommendation; the Status cutoff uses the conservative start of its scoring-run minute. Exact Notes and Ratings snapshot completion times and final Topic-map approval remain to be confirmed. These results describe the supplied data and support investigation, not causal claims.</p></details>
 </main>
-<script src="../data/dashboard_handoff/final-analysis/outputs/dashboard_browser_data.js"></script>
+<script src="dashboard_browser_data.js"></script>
 <script>
 const real=window.DASHBOARD_DATA;
 if(!real)throw new Error('Local analysis bundle is missing. Run .venv/bin/python build_dashboard_browser_data.py');

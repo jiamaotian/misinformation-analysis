@@ -12,7 +12,7 @@ Requests counts **posts within each Feed** and matches against all **3,137,735 s
 
 ## 2. Before the demo
 
-1. In the team repository, keep the handoff files at their original relative paths. Install the dependencies from `requirements.txt` and run `python -m streamlit run main.py` from the repository root. The included display bundle is sufficient to launch the app. To rebuild it from the analysis handoff, run `python build_dashboard_browser_data.py`.
+1. Open the `Final Analysis` folder. Install the dependencies from its `requirements.txt` and run `python -m streamlit run main.py` from that folder. The included display bundle is sufficient to launch the app. To rebuild it from the analysis handoff, run `python build_dashboard_browser_data.py`.
 2. Confirm that the header reads **Validated handoff · Final round v1**. Reset both tabs and compare the default numbers below.
 3. Use a wide desktop window. Both pages scroll vertically, and the Explore topics list also scrolls within its panel.
 4. For the final recording, use the **deployed app**. Test the public URL while signed out first, then use that same URL in the demo. Open **Data Scope and Validation** on screen when explaining the data.

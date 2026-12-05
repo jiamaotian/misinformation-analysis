@@ -1,7 +1,8 @@
 """Build a local, ID-free browser data bundle from the validated final handoff.
 
-Run with .venv/bin/python build_dashboard_browser_data.py. The generated asset lives
-under ignored data/ and is never a replacement for the source Parquet files.
+Run from Final Analysis. The script reads the ignored handoff outputs at the
+repository root and writes the display bundle beside the app. Review any changes
+to that bundle before publishing them.
 """
 from __future__ import annotations
 
@@ -12,8 +13,8 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "data/dashboard_handoff/final-analysis/outputs"
-TARGET = SOURCE / "dashboard_browser_data.js"
+SOURCE = ROOT.parent / "data/dashboard_handoff/final-analysis/outputs"
+TARGET = ROOT / "dashboard_browser_data.js"
 
 
 def main() -> None:

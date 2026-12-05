@@ -14,7 +14,7 @@ import duckdb
 
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data/dashboard_handoff/final-analysis/outputs"
+DATA = ROOT.parent / "data/dashboard_handoff/final-analysis/outputs"
 
 
 def csv_rows(name: str) -> list[dict[str, str]]:
@@ -23,7 +23,7 @@ def csv_rows(name: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    raw = (DATA / "dashboard_browser_data.js").read_text(encoding="utf-8")
+    raw = (ROOT / "dashboard_browser_data.js").read_text(encoding="utf-8")
     prefix = "window.DASHBOARD_DATA="
     assert raw.startswith(prefix) and raw.rstrip().endswith(";"), "Invalid display bundle"
     bundle = json.loads(raw[len(prefix):].strip()[:-1])
