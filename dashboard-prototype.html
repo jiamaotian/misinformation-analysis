@@ -93,7 +93,7 @@ body main .notes-lower{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);alig
 body main .notes-lower .rating-coverage .bar{grid-template-columns:minmax(0,1.7fr) minmax(60px,1fr) 64px;line-height:1.5;font-size:12px;gap:8px;margin:8px 0}
 body main .notes-lower .rating-coverage .bar>span:first-child{white-space:normal;overflow:visible}
 .rating-row{padding:14px 0;border-bottom:1px solid var(--border)}.rating-row:last-child{border:0}.rating-row h4{font-size:13px;margin:0 0 3px}.rating-count{color:var(--mute);font-size:12px;margin:0 0 8px}.rating-stack{display:flex;height:16px;background:#23334a;border-radius:4px;overflow:hidden}.rating-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0;font-size:11px}.rating-values dt{color:var(--mute);margin:0}.rating-values dd{font-size:14px;font-weight:650;margin:2px 0 0;font-variant-numeric:tabular-nums}
-.labeled-topic-pie{display:block;width:100%;max-width:380px;margin:12px auto}.labeled-topic-pie text{font-size:16px;font-weight:650;fill:#102033}.labeled-topic-pie .outside-label{fill:var(--ink);font-size:15px}.labeled-topic-pie .leader{fill:none;stroke:var(--mute);stroke-width:1.2}.labeled-pie-legend{list-style:none;display:grid;gap:9px;padding:0;margin:12px 0 0}.labeled-pie-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:12px}.labeled-pie-legend .pie-swatch{width:10px;height:10px;border-radius:2px}.labeled-pie-legend strong{white-space:nowrap;font-variant-numeric:tabular-nums}.labeled-pie-legend small{display:block;color:var(--mute);font-weight:400}
+.labeled-topic-pie{display:block;width:100%;max-width:380px;margin:12px auto}.labeled-topic-pie text{font-size:16px;font-weight:650}.labeled-topic-pie .outside-label{fill:var(--ink);font-size:15px}.labeled-topic-pie .leader{fill:none;stroke:var(--mute);stroke-width:1.2}.labeled-pie-legend{list-style:none;display:grid;gap:9px;padding:0;margin:12px 0 0}.labeled-pie-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:12px}.labeled-pie-legend .pie-swatch{width:10px;height:10px;border-radius:2px}.labeled-pie-legend strong{white-space:nowrap;font-variant-numeric:tabular-nums}.labeled-pie-legend small{display:block;color:var(--mute);font-weight:400}
 @media(max-width:950px){body main .notes-lower{grid-template-columns:1fr}}
 @media(max-width:480px){.volume-label{display:block}.volume-label strong{display:block;margin-top:3px}.rating-values{font-size:10px;gap:4px}.rating-values dd{font-size:13px}}
 </style>
@@ -238,7 +238,13 @@ function topicRow(i,r){
  return {i,label:labels[i],n:sum('n'),rated:sum('rated'),h:sum('h'),s:sum('s'),nh:sum('nh'),v:sum('v'),e:sum('e'),k:sum('k'),missing:sum('missing'),time,hours};
 }
 function topicPie(rows,n){
- const colors=['#76bbff','#58d6bd','#f5bb71','#ef879d','#9f9af8','#5ad1ea','#c5dd79','#e6a2d7','#85a4fa'];
+ // Stable topic order: Crime, Economy, Health, International, Politics, Science, Society, Sports, Technology.
+ const colors=['#3274d9','#2ca02c','#17becf','#d62728','#9467bd','#b7b7b7','#f0e442','#f781bf','#ff8c00'];
+ const labelColor=color=>{
+  const channels=color.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+  const luminance=channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+  return luminance>.179?'#000000':'#ffffff';
+ };
  const point=(angle,radius)=>[160+Math.cos(angle)*radius,160+Math.sin(angle)*radius];
  let angle=-Math.PI/2,paths='',texts='',small=[];
  const positive=rows.filter(x=>x.n>0);
@@ -248,7 +254,7 @@ function topicPie(rows,n){
   paths+=positive.length===1?'<circle cx="160" cy="160" r="112" fill="'+color+'"><title>'+tip+'</title></circle>':'<path d="M160 160 L'+a.join(' ')+' A112 112 0 '+(share>.5?1:0)+' 1 '+b.join(' ')+' Z" fill="'+color+'" stroke="var(--panel)" stroke-width="1.5"><title>'+tip+'</title></path>';
   if(share>=.06){
    const p=positive.length===1?[160,160]:point(mid,79);
-   texts+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle">'+pct(x.n,n)+'</text>';
+   texts+='<text x="'+p[0]+'" y="'+p[1]+'" fill="'+labelColor(color)+'" text-anchor="middle" dominant-baseline="middle">'+pct(x.n,n)+'</text>';
   }else small.push({x,mid,side:Math.cos(mid)>=0?1:-1,y:point(mid,134)[1]});
   angle=end;
  }
