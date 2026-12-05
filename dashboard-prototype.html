@@ -84,8 +84,20 @@ body main .priority-layout .priority-plot svg{height:auto;max-height:none}
 body main .explore-panel .priority-list{max-height:250px;overflow-y:auto}
 @media(max-width:950px){.priority-layout{margin-top:0}}
 </style>
+<style>
+.scope h3{margin-top:14px}.scope p{max-width:100ch}.scope ul{color:var(--mute);padding-left:22px}.scope li{margin:6px 0}
+.scope-note{color:var(--mute);font-size:13px;margin:0 0 14px;max-width:100ch}
+.findings{background:#122b36;border:1px solid #35616a;border-radius:10px;padding:14px 16px;margin:0 0 16px}.findings h3{margin-bottom:8px}.findings p{margin:8px 0;line-height:1.6}.findings small{color:var(--mute)}
+body main .notes-lower{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.notes-lower-left{display:grid;gap:16px;min-width:0}body main .notes-lower>.rating-followup{margin-top:0}.volume-bars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}.volume-label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:5px}.volume-label span{min-width:0}.volume-label strong{white-space:nowrap;font-variant-numeric:tabular-nums}.volume-label small{font-weight:400}.volume-bars .track{height:12px}
+body main .notes-lower .rating-coverage .bar{grid-template-columns:minmax(0,1.7fr) minmax(60px,1fr) 64px;line-height:1.5;font-size:12px;gap:8px;margin:8px 0}
+body main .notes-lower .rating-coverage .bar>span:first-child{white-space:normal;overflow:visible}
+.rating-row{padding:14px 0;border-bottom:1px solid var(--border)}.rating-row:last-child{border:0}.rating-row h4{font-size:13px;margin:0 0 3px}.rating-count{color:var(--mute);font-size:12px;margin:0 0 8px}.rating-stack{display:flex;height:16px;background:#23334a;border-radius:4px;overflow:hidden}.rating-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0;font-size:11px}.rating-values dt{color:var(--mute);margin:0}.rating-values dd{font-size:14px;font-weight:650;margin:2px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:950px){body main .notes-lower{grid-template-columns:1fr}}
+@media(max-width:480px){.volume-label{display:block}.volume-label strong{display:block;margin-top:3px}.rating-values{font-size:10px;gap:4px}.rating-values dd{font-size:13px}}
+</style>
 <main>
-<header><div><h1>Community Notes Explorer</h1><p class="subtitle">Coverage, ratings, and first system status</p></div><span class="badge">Validated handoff · Final round v1</span></header>
+<header><div><h1>Community Notes Explorer</h1><p class="subtitle">Where do posts receive Notes, and how do ratings and outcomes differ by topic?</p></div><span class="badge">Analysis snapshot · Topic labels provisional</span></header>
 <nav class="tabs" aria-label="Dashboard views"><button id="reqTab" aria-pressed="true">Requests</button><button id="noteTab" aria-pressed="false">Notes</button></nav>
 <section id="requests" aria-labelledby="reqTitle">
 <div class="heading"><h2 id="reqTitle">Coverage opportunities</h2><span class="pill">7-day follow-up · UTC</span></div>
@@ -98,8 +110,8 @@ body main .explore-panel .priority-list{max-height:250px;overflow-y:auto}
 <div id="requestResults">
 <div class="kpis" id="requestCards"></div>
 <div class="grid2 requests-plots">
-<section class="panel"><div class="panelhead"><div><h3>Weekly observed coverage</h3><small>Select a calendar week to see its daily rates.</small></div><span id="weekBadge" class="pill"></span></div><div id="weekChart" class="svg-wrap"></div><p id="weeklyCaption" class="detailfoot"></p></section>
-<section class="panel"><div class="panelhead"><div><h3>Daily coverage</h3><small id="dailyTitle"></small></div><span class="pill">Selected week</span></div><div id="dayChart" class="svg-wrap"></div><p id="dailyCaption" class="detailfoot" aria-live="polite"></p></section>
+<section class="panel"><div class="panelhead"><div><h3>How does seven-day coverage change over time?</h3><small>Weekly rates. Select a calendar week to see its daily detail.</small></div><span id="weekBadge" class="pill"></span></div><div id="weekChart" class="svg-wrap"></div><p id="weeklyCaption" class="detailfoot"></p></section>
+<section class="panel"><div class="panelhead"><div><h3>Daily detail for the selected week</h3><small id="dailyTitle"></small></div><span class="pill">Selected week</span></div><div id="dayChart" class="svg-wrap"></div><p id="dailyCaption" class="detailfoot" aria-live="polite"></p></section>
 </div>
 <section class="panel below"><div class="panelhead"><div><h3>Compare feeds</h3><small id="feedScope"></small></div><span class="pill">Feeds may overlap</span></div><div id="feedRows" class="scroll"></div></section>
 </div>
@@ -112,10 +124,18 @@ body main .explore-panel .priority-list{max-height:250px;overflow-y:auto}
 <details class="picker"><summary id="topicSummary">Topics · All</summary><div class="pop"><div id="topics"></div><button id="clearTopics">Clear selection</button></div></details><button class="reset" id="resetNotes">Reset Notes</button>
 </div>
 <p id="topicScope" role="status" class="scope-status"></p>
+<p class="scope-note">Topic comparisons cover a subset of the supplied Notes and may not represent all Community Notes. Topics describe Note text; labels are provisional. Notes excluded from topic comparisons are explained below in Data Scope and Validation. Requests and Notes use independent date filters.</p>
 <div id="noteCards" class="kpis"></div>
+<div id="noteInsights" aria-live="polite"></div>
 <div id="noteResults"></div>
 </section>
-<details class="scope"><summary>Data Scope and Validation</summary><p id="scopeData"></p><p>Requests count distinct posts within the selected feed after seven full days of follow-up. Feeds overlap and are not additive. A post with no supplied qualifying Note is an observed gap, not proof no Note exists on X.</p><p>Notes comparisons include classified Note text only. Ratings are cumulative snapshot opinions; the first system Helpful or Not Helpful status is a separate outcome. Missing or unusable status history and immature Notes are excluded from the seven-day completion denominator and reported separately. Time to first status is not publication time.</p><p>The Requests cutoff follows a teammate recommendation; the Status cutoff uses the conservative start of its scoring-run minute. Exact Notes and Ratings snapshot completion times and final Topic-map approval remain to be confirmed. These results describe the supplied data and support investigation, not causal claims.</p></details>
+<details class="scope"><summary>Data Scope and Validation</summary>
+<h3>What data are included?</h3><p id="scopeData"></p>
+<h3>What does coverage mean?</h3><p>A post is covered here when at least one new Note in the supplied data appears within seven days after the post becomes eligible in a feed. We count each post once within a feed. A post can appear in multiple feeds, so adding feed totals would count some posts more than once. No observed Note does not prove that a post needed a Note or that no Note exists elsewhere.</p>
+<h3>Which Notes appear in the topic charts?</h3><p id="scopeTopics"></p><p>Topic labels come from categories assigned to Note text in the team's analysis. They may be wrong, and final review of the topic mapping is pending. Topic differences are exploratory and may reflect which Notes were included.</p>
+<h3>How should I read ratings and status?</h3><ul><li>A rating is one contributor's Helpful, Somewhat Helpful, or Not Helpful opinion. Rating percentages count ratings, so Notes with more ratings have more influence.</li><li>System status is a separate outcome. The seven-day status rate counts Notes that first received either Helpful or Not Helpful status within seven days; it is not a measure of how many Notes were judged Helpful.</li><li>Seven-day rates include only cases with a full seven days of observation. The status rate also excludes Notes with missing or unusable status history. Excluded cases are shown separately in the summary cards.</li><li>Median waiting time includes only Notes that reached a first status within seven days. Notes that did not reach a status in that window are left out, so this is not the waiting time for all Notes or the time until a Note was publicly displayed.</li></ul>
+<h3>What remains uncertain?</h3><p id="scopeCutoffs"></p><p>Ratings are totals as of the supplied snapshot, not ratings collected over the same length of time for every Note. Older Notes may have had more time to receive ratings. Filtering creation dates does not make rating exposure equal. The charts describe differences; they do not establish what caused them or whether adding contributors would improve outcomes.</p>
+</details>
 </main>
 <script src="dashboard_browser_data.js"></script>
 <script>
@@ -216,15 +236,44 @@ function topicRow(i,r){
  const mid=Math.floor(hours.length/2),time=hours.length?+(hours.length%2?hours[mid]:(hours[mid-1]+hours[mid])/2).toFixed(2):null;
  return {i,label:labels[i],n:sum('n'),rated:sum('rated'),h:sum('h'),s:sum('s'),nh:sum('nh'),v:sum('v'),e:sum('e'),k:sum('k'),missing:sum('missing'),time,hours};
 }
+function topicFindings(rows){
+ const findings=[], rated=rows.filter(x=>x.v>0).sort((a,b)=>b.h/b.v-a.h/a.v);
+ if(rated.length>1){
+  const high=rated[0],low=rated[rated.length-1];
+  findings.push('Helpful ratings range from <strong>'+pct(low.h,low.v)+'</strong> for '+escapeHTML(low.label)+' to <strong>'+pct(high.h,high.v)+'</strong> for '+escapeHTML(high.label)+'. These percentages count ratings, so Notes with many ratings have more influence. Compare Note age and rating activity before interpreting the topic difference.');
+ }else if(rated.length){
+  const x=rated[0];
+  findings.push(escapeHTML(x.label)+' has <strong>'+pct(x.h,x.v)+' Helpful ratings</strong> among '+fmt(x.v)+' valid ratings. Select another topic to compare.');
+ }else findings.push('There are no valid ratings for the selected Notes. Rating percentages are unavailable.');
+ const eligible=rows.filter(x=>x.n>0&&x.e>0);
+ const health=eligible.find(x=>x.label==='Health & Medicine'),tech=eligible.find(x=>x.label==='Technology, Platforms & Media');
+ let pair=health&&tech&&health.rated/health.n>tech.rated/tech.n&&health.k/health.e<tech.k/tech.e?[health,tech]:null;
+ if(!pair){
+  let largestGap=0;
+  for(const a of eligible)for(const b of eligible){
+   const gap=b.k/b.e-a.k/a.e;
+   if(a.rated/a.n>b.rated/b.n&&gap>largestGap){pair=[a,b];largestGap=gap}
+  }
+ }
+ if(pair){
+  const [a,b]=pair;
+  findings.push(escapeHTML(a.label)+' has a higher share of Notes with usable ratings than '+escapeHTML(b.label)+' (<strong>'+pct(a.rated,a.n)+' vs '+pct(b.rated,b.n)+'</strong>), but lower seven-day status completion (<strong>'+pct(a.k,a.e)+' vs '+pct(b.k,b.e)+'</strong>). Receiving ratings and reaching a system status are different outcomes. Check Note age, rating mix, and missing status history before deciding what to investigate.');
+ }else if(eligible.length){
+  const n=total(eligible.map(x=>x.n)),ratedN=total(eligible.map(x=>x.rated)),k=total(eligible.map(x=>x.k)),e=total(eligible.map(x=>x.e));
+  findings.push('Among selected topics with an evaluable status rate, <strong>'+pct(ratedN,n)+'</strong> of Notes have usable ratings, while <strong>'+pct(k,e)+'</strong> reached a first Helpful or Not Helpful system status within seven days ('+fmt(k)+' / '+fmt(e)+' evaluable Notes). The measures use different denominators.');
+ }else findings.push('No selected Note has both full seven-day follow-up and usable status history. A seven-day status rate cannot be calculated.');
+ return '<section class="findings" aria-labelledby="findingsTitle"><h3 id="findingsTitle">What stands out in this selection?</h3>'+findings.map(x=>'<p>'+x+'</p>').join('')+'<small>Updates with dates and topics. These comparisons do not adjust for differences in Note age or composition and do not establish causes.</small></section>';
+}
 function notes(){
  const r=range('note'), chosen=[...el('topics').querySelectorAll('input:checked')].map(x=>+x.value);
  el('topicSummary').textContent='Topics · '+(chosen.length?chosen.length+' selected':'All');
- if(!r){el('topicScope').textContent='Choose a valid date range within the supplied Notes snapshot.';el('noteCards').innerHTML='';el('noteResults').innerHTML='';return}
+ if(!r){el('topicScope').textContent='Choose a valid date range within the supplied Notes snapshot.';el('noteCards').innerHTML='';el('noteInsights').innerHTML='';el('noteResults').innerHTML='';return}
  const all=labels.map((_,i)=>topicRow(i,r)),visible=all.filter(x=>!chosen.length||chosen.includes(x.i));
  const nAll=total(all.map(x=>x.n)),nVisible=total(visible.map(x=>x.n));
  const scope=real.scopeDaily.filter(x=>x[0]>=dateKey(r.a)&&x[0]<=dateKey(r.b)),unclassified=total(scope.filter(x=>x[1]!=='classified').map(x=>x[2]));
- el('topicScope').textContent=fmt(nVisible)+' Notes shown · '+fmt(nAll)+' with a substantive topic · '+fmt(unclassified)+' without one in the selected dates.';
- if(!nVisible){el('noteCards').innerHTML='';el('noteResults').innerHTML='<p class="empty">No classified Notes in this selection. Change the dates or Topic selection.</p>';return}
+ el('topicScope').textContent='Topic analysis includes '+fmt(nAll)+' of '+fmt(nAll+unclassified)+' supplied Notes ('+pct(nAll,nAll+unclassified)+') in these dates. '+fmt(unclassified)+' are outside the topic comparison. Your topic selection shows '+fmt(nVisible)+' Notes.';
+ if(!nVisible){el('noteCards').innerHTML='';el('noteInsights').innerHTML='';el('noteResults').innerHTML='<p class="empty">No classified Notes in this selection. Change the dates or Topic selection.</p>';return}
+ el('noteInsights').innerHTML=topicFindings(visible);
  const ratedTotal=total(visible.map(x=>x.rated)),completeTotal=total(visible.map(x=>x.k)),eligibleTotal=total(visible.map(x=>x.e));
  el('noteCards').innerHTML=card('Notes in selected topics',fmt(nVisible),'Created in selected dates')+card('Notes with usable ratings',fmt(ratedTotal),pct(ratedTotal,nVisible)+' of selected Notes')+card('First status within 7 days',pct(completeTotal,eligibleTotal),fmt(completeTotal)+' / '+fmt(eligibleTotal)+' evaluable Notes; '+fmt(nVisible-eligibleTotal)+' not evaluable');
  const W=900,H=300,L=62,R=28,T=24,B=55,maxN=Math.max(...all.map(x=>x.n));
@@ -244,12 +293,27 @@ function notes(){
  const ranked=[...all].sort((a,b)=>(a.e?a.k/a.e:1)-(b.e?b.k/b.e:1));
  const list=ranked.map(x=>'<button class="priority-item" data-topic="'+x.i+'" aria-pressed="'+chosen.includes(x.i)+'"><span class="swatch"></span><span>'+escapeHTML(x.label)+'</span><small>'+pct(x.k,x.e)+' · '+(x.time===null?'N/A':x.time+' h')+'</small></button>').join('');
  const byVolume=[...visible].sort((a,b)=>b.n-a.n),byRating=[...visible].sort((a,b)=>(b.n?b.rated/b.n:-1)-(a.n?a.rated/a.n:-1));
- const pieColors=['#76bbff','#58d6bd','#f5bb71','#ef879d','#9f9af8','#5ad1ea','#c5dd79','#e6a2d7','#85a4fa'];
- let pieAt=0;const pieStops=byVolume.map(x=>{const from=pieAt;pieAt+=x.n/nVisible*100;return pieColors[x.i%pieColors.length]+' '+from+'% '+pieAt+'%'}).join(',');
- const volume='<div class="topic-pie-layout"><div class="topic-pie" role="img" aria-label="Share of selected Notes by topic" style="background:conic-gradient('+pieStops+')"></div><div class="topic-pie-legend">'+byVolume.map(x=>'<div class="pie-item"><span class="pie-swatch" style="background:'+pieColors[x.i%pieColors.length]+'"></span><span>'+escapeHTML(x.label)+'<strong>'+fmt(x.n)+' · '+pct(x.n,nVisible)+'</strong></span></div>').join('')+'</div></div>';
+ const maxVolume=Math.max(1,...byVolume.map(x=>x.n));
+ const volume='<ol class="volume-bars" aria-label="Topics ranked by Note count">'+byVolume.map(x=>'<li><div class="volume-label"><span>'+escapeHTML(x.label)+'</span><strong>'+fmt(x.n)+' <small>('+pct(x.n,nVisible)+')</small></strong></div><div class="track" aria-hidden="true">'+fill(x.n/maxVolume*100)+'</div></li>').join('')+'</ol>';
  const ratingCoverage=byRating.map(x=>bar(x.label,fill(x.n?x.rated/x.n*100:0,'green'),pct(x.rated,x.n),fmt(x.rated)+' Notes with usable ratings / '+fmt(x.n)+' Notes; '+fmt(x.n-x.rated)+' without a usable rating')).join('');
- const ratings=visible.map(x=>bar(x.label,x.v?fill(x.h/x.v*100,'green')+fill(x.s/x.v*100,'amber')+fill((x.v-x.h-x.s)/x.v*100,'pink'):'',fmt(x.v),fmt(x.v)+' valid ratings')).join('');
- el('noteResults').innerHTML='<div class="priority-layout"><section class="panel"><div class="panelhead"><div><h3>Which topics may need attention?</h3><small>Each circle is a topic. Larger circles have more Notes. Hover for exact values.</small></div><span class="pill">Seven-day status</span></div><div class="priority-plot">'+svg+'</div><p class="matrix-note">Shading compares with all classified Notes in these dates; it is a guide for investigation. Median time includes only completed Notes.</p></section><section class="panel explore-panel"><h3>Explore topics</h3><p class="notes-hint">Ordered by seven-day completion. Click names or circles to compare.</p><div class="priority-key"><div><strong>'+fmt(nVisible)+'</strong><small>Notes in selected topics</small></div><div><strong>'+pct(completeTotal,eligibleTotal)+'</strong><small>7-day completion in selection</small></div></div><div class="priority-list" aria-label="Scrollable topic list">'+list+'</div></section></div><div class="notes-lower"><section class="panel"><h3>How are Notes distributed by topic?</h3><p class="notes-hint">Share of classified Notes in the selected dates.</p>'+volume+'</section><div class="notes-lower-right"><section class="panel"><h3>Which topics have usable ratings?</h3><p class="notes-hint">Share of Notes with at least one usable rating; hover for counts.</p><div class="bars">'+ratingCoverage+'</div></section><section class="panel rating-followup"><h3>How do rating categories differ?</h3><p class="notes-hint">Helpful, Somewhat Helpful, and Not Helpful among valid snapshot ratings. Counts at right.</p>'+legend+'<div class="bars">'+ratings+'</div></section></div></div>';
+ const byHelpful=[...visible].sort((a,b)=>(b.v?b.h/b.v:-1)-(a.v?a.h/a.v:-1));
+ const ratings=byHelpful.map(x=>'<section class="rating-row"><h4>'+escapeHTML(x.label)+'</h4><p class="rating-count">'+fmt(x.v)+' valid ratings</p><div class="rating-stack" aria-hidden="true">'+(x.v?fill(x.h/x.v*100,'green')+fill(x.s/x.v*100,'amber')+fill(x.nh/x.v*100,'pink'):'')+'</div><dl class="rating-values"><div><dt><i class="dot green" aria-hidden="true"></i>Helpful</dt><dd>'+pct(x.h,x.v)+'</dd></div><div><dt><i class="dot amber" aria-hidden="true"></i>Somewhat Helpful</dt><dd>'+pct(x.s,x.v)+'</dd></div><div><dt><i class="dot pink" aria-hidden="true"></i>Not Helpful</dt><dd>'+pct(x.nh,x.v)+'</dd></div></dl></section>').join('');
+ el('noteResults').innerHTML=`
+ <div class="priority-layout">
+  <section class="panel">
+   <div class="panelhead"><div><h3>How do topics differ in status completion and waiting time?</h3><small>Each circle is a topic; larger circles have more Notes. Select a circle or a topic name to compare.</small></div></div>
+   <div class="priority-plot">${svg}</div>
+   <p class="matrix-note">Shading marks lower completion and longer waits relative to all classified Notes in these dates. Waiting times include only Notes that reached a first status within seven days, not all Notes. First status can be Helpful or Not Helpful.</p>
+  </section>
+  <section class="panel explore-panel"><h3>Explore topics</h3><p class="notes-hint">Ordered by seven-day completion. Select names or circles to compare. Topics outside your selection remain visible as faded circles for context.</p><div class="priority-key"><div><strong>${fmt(nVisible)}</strong><small>Notes in selected topics</small></div><div><strong>${pct(completeTotal,eligibleTotal)}</strong><small>7-day completion in selection</small></div></div><div class="priority-list" aria-label="Scrollable topic list">${list}</div></section>
+ </div>
+ <div class="notes-lower">
+  <div class="notes-lower-left">
+   <section class="panel"><h3>Which topics account for the most Notes?</h3><p class="notes-hint">Counts ranked from largest to smallest; every bar starts at zero. Percentages are shares of Notes in your topic selection.</p>${volume}</section>
+   <section class="panel rating-coverage"><h3>Which topics receive usable ratings?</h3><p class="notes-hint">Percentage of each topic's Notes with at least one usable rating. Bars run from 0% to 100%; hover for counts.</p><div class="bars">${ratingCoverage}</div></section>
+  </div>
+  <section class="panel rating-followup"><h3>How do rating opinions differ by topic?</h3><p class="notes-hint">Shares of valid ratings, sorted by Helpful share. Each bar with ratings totals 100%; displayed percentages may differ slightly because of rounding. Notes with more ratings have more influence. These are contributor opinions, not system statuses.</p>${ratings}</section>
+ </div>`;
  const toggle=b=>{const box=el('topics').querySelector('input[value="'+b.dataset.topic+'"]');box.checked=!box.checked;notes()};
  el('noteResults').querySelectorAll('[data-topic]').forEach(b=>{b.onclick=()=>toggle(b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(b)}}});
 }
@@ -265,7 +329,10 @@ el('reqTab').onclick=()=>tab(false);el('noteTab').onclick=()=>tab(true);
 el('clearTopics').onclick=()=>{el('topics').querySelectorAll('input').forEach(x=>x.checked=false);notes()};
 ['reqStart','reqEnd'].forEach(id=>{el(id).min=real.requestMinDate;el(id).max=real.requestMaxDate});
 ['noteStart','noteEnd'].forEach(id=>{el(id).min=real.noteMinDate;el(id).max=real.noteMaxDate});
-el('scopeData').textContent='Final-round v1 handoff: '+fmt(real.requestRows)+' Request × Feed rows, '+fmt(real.allNotes)+' supplied Notes, and '+fmt(real.classifiedNotes)+' classified Notes across '+labels.length+' topics. Requests cutoff: Sep 30, 2026 at 04:01 UTC; Status cutoff: Sep 30 at 03:59 UTC. Selected dates use UTC.';
+el('scopeData').textContent='The supplied dataset contains '+fmt(real.allNotes)+' Notes. The topic comparison spans '+real.noteMinDate+' to '+real.noteMaxDate+'. Coverage matching checks against all supplied Notes. Requests contains '+fmt(real.requestRows)+' post-and-feed records; the same post can appear in more than one feed. The date filters use UTC. Requests selects when posts became eligible; Notes selects when Notes were created.';
+el('scopeTopics').textContent='The topic charts include '+fmt(real.classifiedNotes)+' Notes across '+labels.length+' substantive topics ('+pct(real.classifiedNotes,real.allNotes)+' of all supplied Notes). The remaining '+fmt(real.allNotes-real.classifiedNotes)+' are excluded from topic comparisons. Exclusions include non-English or unknown-language text, Other / Unclear, Note not needed, text too short or blank to classify, and unclassified text. This subset may not represent the full dataset.';
+const utcText=value=>new Date(value).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC';
+el('scopeCutoffs').textContent='The analysis uses '+utcText(real.requestCutoff)+' as the coverage observation cutoff and '+utcText(real.statusCutoff)+' as the system-status cutoff. Exact completion times for the Notes and Ratings snapshots have not been confirmed, so the end of the observation window has some uncertainty.';
 el('resetNotes').onclick=()=>{el('noteStart').value=real.noteMinDate;el('noteEnd').value=real.noteMaxDate;sortKey='n';sortDir=-1;el('clearTopics').click()};
 el('resetReq').onclick=()=>{selectedWeek=null;el('feed').value='Standard';el('reqStart').value=defaultStart;el('reqEnd').value=defaultEnd;requests()};
 el('noteStart').value=real.noteMinDate;el('noteEnd').value=real.noteMaxDate;
