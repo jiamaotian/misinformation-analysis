@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Notes · Final dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#090e18;--panel:#101a2b;--border:#25334b;--ink:#eff5ff;--mute:#a2b2cd;--blue:#76bbff;--teal:#58d6bd;--amber:#f5bb71;--pink:#ef879d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}main{max-width:1560px;margin:auto;padding:24px 32px 38px}header,.toolbar,.panelhead,.tabs,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:0 0 16px;border-bottom:1px solid var(--border)}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.6vw,38px);letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.025em}h3{font-size:15px}small,.muted{color:var(--mute)}.subtitle{color:var(--mute);margin-top:2px}.badge,.pill{display:inline-block;border:1px solid var(--border);border-radius:5px;padding:4px 8px;color:var(--mute);font-size:12px;white-space:nowrap}.badge{color:var(--amber);background:#262016;border-color:#604823}.tabs{justify-content:flex-start;margin:13px 0 14px;border-bottom:1px solid var(--border)}button,input,select,summary{font:inherit;color:inherit}button,select,input[type=date],.picker>summary{background:#152239;border:1px solid #364864;border-radius:6px;padding:6px 9px}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-weight:650;padding:8px 15px}.tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--ink)}.toolbar{justify-content:flex-start;flex-wrap:wrap;margin:10px 0 13px}.toolbar label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}.toolbar .reset{margin-left:auto}.panel,.kpi,details.scope{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 15px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.kpi strong{font-size:27px;display:block;letter-spacing:-.04em}.kpi small{display:block}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid2.requests-plots{grid-template-columns:1.08fr 1fr}.panelhead{align-items:start;margin-bottom:4px}.panelhead>div{min-width:0}.below{margin-top:10px}.svg-wrap svg{width:100%;height:auto;display:block;overflow:visible}.axis{stroke:#344760;stroke-width:1}.gridline{stroke:#25344a;stroke-width:1}.axislabel{fill:#a2b2cd;font-size:11px}.pointlabel{fill:#eff5ff;font-size:11px;font-weight:700}.series{stroke:var(--blue);stroke-width:2.8;fill:none}.marker{fill:var(--blue);stroke:var(--panel);stroke-width:2}.activeMarker{stroke:#e5f4ff;stroke-width:3}.select-bg{fill:#1c3552;opacity:.65}.week-hit{fill:transparent;cursor:pointer}.week-hit:hover,.week-hit:focus{fill:#76bbff19;outline:none}.detailfoot{color:var(--mute);font-size:12px;min-height:32px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}th{color:var(--mute);font-weight:600}th button{border:0;background:transparent;padding:0}.active-row{background:#192e48}.bars{display:grid;gap:5px;margin:8px 0 2px}.bar{display:grid;grid-template-columns:minmax(125px,1.3fr) minmax(60px,2fr) 60px;align-items:center;gap:8px;font-size:12px}.track{height:9px;background:#23334a;border-radius:3px;display:flex;overflow:hidden}.fill{height:100%;background:var(--blue);flex-shrink:0}.green{background:var(--teal)}.amber{background:var(--amber)}.pink{background:var(--pink)}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:5px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.picker{position:relative}.picker>summary{list-style:none}.picker>summary:after{content:" ▾";color:var(--mute)}.pop{position:absolute;z-index:4;top:calc(100% + 5px);left:0;width:max-content;max-width:80vw;background:#17243a;border:1px solid #425777;border-radius:8px;padding:10px 12px;box-shadow:0 10px 28px #0008}.pop label{margin:3px 0}.scope{margin-top:11px}.scope p{color:var(--mute);margin-top:5px}.scope summary{font-weight:650}.empty{padding:15px 0;color:var(--mute)}.scope-status{font-size:12px;color:var(--mute);margin:0 0 10px}.topicbtn{background:none;border:0;text-align:left;padding:0;font-size:12px}.topicbtn:hover{text-decoration:underline}[hidden]{display:none!important}@media(max-width:800px){main{padding:16px}.grid2,.grid2.requests-plots{grid-template-columns:1fr}}@media(max-width:480px){.kpis{grid-template-columns:1fr}.heading,header{align-items:flex-start;flex-direction:column}.toolbar .reset{margin-left:0}}
+</style>
+<style>
+/* Desktop canvas: both tabs keep their overview within the browser viewport. */
+@media(min-width:951px){
+html,body{height:100%;overflow:hidden}main{height:100dvh;display:flex;flex-direction:column;padding:12px 22px 10px;overflow:hidden}header{flex:0 0 auto;padding-bottom:8px}h1{font-size:27px}.tabs{flex:0 0 auto;margin:6px 0 8px}.tabs button{padding:5px 14px}#requests,#notes{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}.heading{flex:0 0 auto}.heading h2{font-size:18px}.toolbar{flex:0 0 auto;margin:5px 0 6px}.toolbar label{font-size:11px}.scope-status{flex:0 0 auto;margin:0 0 5px}details.scope{flex:0 0 auto;margin-top:5px;padding:5px 10px}.scope summary{font-size:11px}.scope[open]{max-height:25vh;overflow:auto}.kpis{flex:0 0 auto;gap:7px;margin-bottom:7px}.kpi{padding:7px 10px}.kpi strong{font-size:21px}.kpi small{font-size:10px}#requestResults{flex:1;min-height:0;display:flex;flex-direction:column}.requests-plots{flex:1;min-height:0}.requests-plots .panel{overflow:hidden}.requests-plots svg{max-height:min(23vh,190px)}#requestResults>.below{flex:0 0 auto;margin-top:7px;max-height:170px;overflow:hidden}#requestResults>.below .scroll{max-height:130px;overflow:auto}.panel{padding:9px 11px}.panelhead{margin-bottom:2px}.panel h3{font-size:13px}.panel small{font-size:10px}.detailfoot{font-size:10px;min-height:0}#noteResults{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,43fr) minmax(0,57fr);gap:7px}.priority-layout,.notes-lower{min-height:0;margin:0}.priority-layout .panel{height:100%;overflow:hidden}.priority-layout .priority-plot{height:calc(100% - 61px);min-height:0}.priority-layout .priority-plot svg{height:100%;max-height:100%}.priority-layout .matrix-note{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.priority-list{gap:3px}.priority-item{padding:4px 7px;font-size:11px}.priority-key div{padding:6px}.priority-key strong{font-size:16px}.notes-lower>.panel,.notes-lower-right>.panel{height:100%;overflow:hidden}.notes-lower-right{min-height:0;grid-template-rows:1fr 1fr;gap:7px}.notes-lower .notes-hint{font-size:10px;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes-lower .bars{gap:1px}.notes-lower .bar{font-size:10px;line-height:1.05;grid-template-columns:minmax(120px,1.3fr) minmax(50px,2fr) 50px}.notes-lower .bar>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes-lower .bar .track{height:6px}.notes-lower .topic-pie-layout{height:calc(100% - 35px);margin-top:4px;grid-template-columns:minmax(100px,45%) minmax(0,1fr);gap:8px}.notes-lower .topic-pie{max-width:min(25vh,210px);margin:auto}.notes-lower .topic-pie-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin:0;font-size:9px}.topic-pie-legend strong{font-size:10px}.notes-lower .legend{font-size:9px;margin:2px 0}.notes-lower .rating-followup .bar{grid-template-columns:minmax(120px,1.3fr) minmax(50px,2fr) 50px}
+}
+@media(min-width:951px) and (max-height:720px){.subtitle{display:none}.priority-layout .panelhead small,.priority-layout .matrix-note{display:none}.notes-lower .topic-pie{max-width:145px}#requestResults>.below{max-height:125px}#requestResults>.below .scroll{max-height:92px}}
+</style>
+<style>
+.notes-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;margin-top:10px;align-items:stretch}.notes-lower-right{display:grid;grid-template-rows:auto auto;gap:10px}.notes-lower .topic-pie-layout{grid-template-columns:1fr;margin-top:18px}.notes-lower .topic-pie{max-width:270px}.notes-lower .topic-pie-legend{margin-top:10px}.notes-lower .bars{gap:3px}.notes-lower .bar{font-size:11px}.notes-lower .rating-followup{margin-top:0}@media(max-width:950px){.notes-lower{grid-template-columns:1fr}.notes-lower .topic-pie-layout{grid-template-columns:minmax(160px,230px) minmax(0,1fr)}}@media(max-width:650px){.notes-lower .topic-pie-layout{grid-template-columns:1fr}}
+</style>
+<style>
+.topic-pie-layout{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);align-items:center;gap:18px;margin-top:12px}.topic-pie{aspect-ratio:1;border-radius:50%;width:100%;max-width:220px;border:2px solid #35455f;box-shadow:inset 0 0 0 1px #0d1523}.topic-pie-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;font-size:11px}.topic-pie-legend .pie-item{display:flex;align-items:flex-start;gap:6px;min-width:0}.topic-pie-legend .pie-swatch{height:10px;width:10px;border-radius:2px;flex:0 0 10px;margin-top:3px}.topic-pie-legend span:last-child{min-width:0}.topic-pie-legend strong{display:block;font-size:12px}@media(max-width:650px){.topic-pie-layout{grid-template-columns:1fr}.topic-pie{margin:auto}.topic-pie-legend{grid-template-columns:1fr 1fr}}
+</style>
+<style>
+.priority-layout{align-items:stretch}.priority-layout .panel{height:285px;min-height:0}.priority-layout .priority-plot svg{height:180px;max-height:180px}.priority-layout .explore-panel{display:flex;flex-direction:column;min-height:0}.explore-panel .priority-key{margin-top:5px}.explore-panel .priority-list{flex:1;min-height:0;overflow-y:auto;margin-top:6px;padding-right:3px}.explore-panel .notes-hint{margin-bottom:5px}.priority-layout .matrix-note{margin:2px 0;font-size:11px}
+</style>
+<style>
+.priority-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr);gap:10px}.priority-layout .panel{min-height:420px}.priority-plot svg{width:100%;height:auto;max-height:385px}.priority-plot .gridline{stroke:#2b3d57}.priority-plot .zone{fill:#603044;opacity:.2}.priority-plot .bubble{fill:#75bbffb5;stroke:#d7eaff;stroke-width:2;cursor:pointer}.priority-plot .bubble.dim{opacity:.23}.priority-plot .bubble.selected{fill:var(--teal);stroke:white;stroke-width:3}.priority-plot text{fill:var(--mute);font-size:11px}.priority-plot .axis-title{fill:var(--ink);font-size:12px}.priority-list{display:grid;gap:5px;margin-top:10px}.priority-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;background:#17253a;border:1px solid var(--border);padding:7px 9px}.priority-item[aria-pressed=true]{border-color:var(--teal);background:#1c3744}.priority-item .swatch{height:11px;width:11px;border-radius:50%;background:var(--blue)}.priority-item small{font-size:10px;white-space:nowrap}.priority-key{display:grid;grid-template-columns:1fr 1fr;gap:8px}.priority-key div{background:#17253a;border:1px solid var(--border);border-radius:7px;padding:10px}.priority-key strong{display:block;font-size:19px}.rating-followup{margin-top:10px}.rating-followup .bar{grid-template-columns:minmax(150px,1.3fr) minmax(80px,2fr) 68px}@media(max-width:950px){.priority-layout{grid-template-columns:1fr}}
+</style>
+<style>
+.matrix-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--panel)}.topic-matrix{display:grid;width:100%}.matrix-label,.matrix-topic,.matrix-cell{padding:13px 15px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-width:0}.matrix-label{position:sticky;left:0;z-index:2;background:#16243a;width:180px;color:var(--mute);font-size:12px;font-weight:650}.matrix-topic{background:#192b43;font-weight:700;min-height:66px}.matrix-topic small{display:block;font-weight:400;margin-top:3px}.matrix-cell{min-height:105px;background:var(--panel)}.matrix-cell strong{font-size:18px;display:block}.matrix-cell small{display:block;margin-top:5px}.matrix-track{height:12px;background:#2b3b53;border-radius:8px;overflow:hidden;margin:11px 0 5px}.matrix-track .fill{display:block}.matrix-stack{height:18px;display:flex;border-radius:5px;overflow:hidden;background:#2b3b53;margin:11px 0 5px}.matrix-dotline{height:24px;position:relative;margin:9px 0 2px;border-bottom:2px solid #3d536f}.matrix-dotline:before,.matrix-dotline:after{position:absolute;bottom:-17px;color:var(--mute);font-size:10px}.matrix-dotline:before{content:'0 h';left:0}.matrix-dotline:after{content:'20 h';right:0}.matrix-dotline i{position:absolute;bottom:-7px;width:12px;height:12px;border-radius:50%;background:var(--blue);transform:translateX(-50%)}.matrix-note{margin:10px 0;color:var(--mute);font-size:12px}.matrix-legend{margin:12px 0}.matrix-legend .legend{margin:0}@media(max-width:800px){.matrix-label{width:130px;padding:10px}}
+</style>
+<style>
+.notes-overview{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2fr);gap:10px;align-items:start}.notes-overview .panel{height:100%}.notes-overview .bar{grid-template-columns:minmax(125px,1.5fr) minmax(50px,1fr) 54px}.notes-overview table{font-size:11px}.notes-overview th,.notes-overview td{padding:8px 7px}.notes-detail{margin-top:12px}.notes-detail-head{margin:0 0 8px}.notes-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.notes-detail-grid .panel{min-height:176px}.stacked-rating{height:24px;display:flex;overflow:hidden;border-radius:5px;margin:22px 0 12px;background:#23334a}.stacked-rating .fill{height:100%}.detail-number{font-size:27px;font-weight:700;letter-spacing:-.04em;margin:12px 0 3px}.detail-metric{display:flex;align-items:center;gap:16px;margin-top:14px}.ring{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--rate),#2a3b54 0)}.ring:before{content:"";width:68px;height:68px;border-radius:50%;background:var(--panel);grid-area:1/1}.ring strong{z-index:1;grid-area:1/1;font-size:17px}.time-track{height:12px;background:#2a3b54;border-radius:10px;margin:22px 0 9px;overflow:hidden}.time-track span{height:100%;display:block;background:var(--blue)}.notes-step{color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px}.notes-hint{color:var(--mute);font-size:12px;margin:6px 0 10px}@media(max-width:1120px){.notes-overview{grid-template-columns:1fr}.notes-detail-grid{grid-template-columns:1fr}}@media(max-width:800px){.notes-overview .bar{grid-template-columns:minmax(125px,1.5fr) minmax(50px,1fr) 54px}}
+</style>
+<style>
+@media(min-width:951px){
+main .priority-layout .panel{height:100%;min-height:0}
+main .priority-layout .priority-plot svg{height:100%;max-height:100%}
+main .notes-lower{margin-top:0}
+main .notes-lower-right{grid-template-rows:1fr 1fr;gap:7px}
+main .notes-lower .topic-pie-layout{height:calc(100% - 35px);margin-top:4px;grid-template-columns:minmax(100px,45%) minmax(0,1fr);gap:8px}
+main .notes-lower .topic-pie{max-width:min(25vh,210px)}
+main .notes-lower .topic-pie-legend{margin-top:0;gap:2px 6px;font-size:9px}
+main .notes-lower .bars{gap:1px}
+main .notes-lower .bar{font-size:10px;line-height:1.05}
+main .notes-lower .rating-followup{margin-top:0}
+main .notes-lower-right>.panel{overflow-y:auto}
+main #requestResults>.below .scroll{overflow-y:auto}
+}
+</style>
+<style>
+/* Restore the readable, naturally scrolling desktop layout. */
+@media(min-width:951px){
+html,body{height:auto;overflow:auto}
+main{height:auto;display:block;padding:24px 32px 38px;overflow:visible}
+header{padding-bottom:16px}h1{font-size:clamp(24px,2.6vw,38px)}.tabs{margin:13px 0 14px}.tabs button{padding:8px 15px}
+#requests,#notes{display:block;min-height:auto;overflow:visible}.heading h2{font-size:22px}.toolbar{margin:10px 0 13px}.toolbar label{font-size:12px}.scope-status{margin:0 0 10px}
+details.scope{margin-top:11px;padding:13px 15px}.scope summary{font-size:14px}.scope[open]{max-height:none;overflow:visible}
+.kpis{gap:10px;margin-bottom:10px}.kpi{padding:13px 15px}.kpi strong{font-size:27px}.kpi small{font-size:inherit}
+#requestResults{display:block;min-height:auto}.requests-plots .panel{overflow:visible}.requests-plots svg{max-height:none}#requestResults>.below{max-height:none;margin-top:10px;overflow:visible}#requestResults>.below .scroll{max-height:none}
+.panel{padding:13px 15px}.panelhead{margin-bottom:4px}.panel h3{font-size:15px}.panel small{font-size:inherit}.detailfoot{font-size:12px;min-height:32px}
+#noteResults{display:block;min-height:auto}.priority-layout,.notes-lower{min-height:auto;margin-top:10px}body main .priority-layout .panel{height:400px;min-height:0;overflow:visible}body main .priority-layout .priority-plot{height:auto}body main .priority-layout .priority-plot svg{width:100%;height:auto;max-height:none}body main .priority-layout .matrix-note{font-size:12px;white-space:normal;overflow:visible}
+.priority-list{gap:5px}.priority-item{padding:7px 9px;font-size:12px}.priority-key div{padding:10px}.priority-key strong{font-size:19px}
+body main .notes-lower-right{grid-template-rows:auto auto;gap:10px}body main .notes-lower>.panel,body main .notes-lower-right>.panel{height:auto;overflow:visible}
+body main .notes-lower .topic-pie-layout{height:auto;margin-top:18px;grid-template-columns:1fr;gap:18px}body main .notes-lower .topic-pie{max-width:270px}body main .notes-lower .topic-pie-legend{margin-top:10px;gap:7px 12px;font-size:11px}
+body main .notes-lower .bars{gap:3px}body main .notes-lower .bar,body main .notes-lower .rating-followup .bar{font-size:11px;line-height:1.45;grid-template-columns:140px minmax(0,1fr) 64px;gap:6px}body main .notes-lower .bar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body main .notes-lower .bar .track{height:9px}body main .notes-lower .notes-hint{font-size:12px;margin:6px 0 10px;white-space:normal;overflow:visible}body main .notes-lower .legend{font-size:11px;margin-top:5px}
+}
+</style>
+<style>
+.kpis,.priority-layout,.notes-lower,.notes-lower-right{gap:10px}
+.priority-layout{grid-template-columns:repeat(3,minmax(0,1fr))}
+.priority-layout>.panel:first-child{grid-column:span 2}
+.priority-layout>.panel:last-child{grid-column:span 1}
+.priority-plot svg{width:100%;height:auto;max-height:none}
+@media(max-width:950px){.priority-layout{grid-template-columns:1fr}.priority-layout>.panel:first-child,.priority-layout>.panel:last-child{grid-column:auto}}
+</style>
+<style>
+/* One spacing system for the Notes cards. Let the plot set the row height. */
+#notes .kpis,body main .priority-layout,body main .notes-lower,body main .notes-lower-right{gap:16px}
+.priority-layout{margin-top:0}
+body main .notes-lower{margin-top:16px}
+body main .notes-lower-right{grid-template-rows:auto auto}
+body main .priority-layout .panel{height:auto;min-height:420px}
+body main .priority-layout .priority-plot svg{height:auto;max-height:none}
+body main .explore-panel .priority-list{max-height:250px;overflow-y:auto}
+@media(max-width:950px){.priority-layout{margin-top:0}}
+</style>
+<main>
+<header><div><h1>Community Notes Explorer</h1><p class="subtitle">Coverage, ratings, and first system status</p></div><span class="badge">Validated handoff · Final round v1</span></header>
+<nav class="tabs" aria-label="Dashboard views"><button id="reqTab" aria-pressed="true">Requests</button><button id="noteTab" aria-pressed="false">Notes</button></nav>
+<section id="requests" aria-labelledby="reqTitle">
+<div class="heading"><h2 id="reqTitle">Coverage opportunities</h2><span class="pill">7-day follow-up · UTC</span></div>
+<div class="toolbar">
+<label>From <input id="reqStart" type="date" value="2026-09-07"></label>
+<label>To <input id="reqEnd" type="date" value="2026-09-30"></label>
+<label>Feed <select id="feed"><option>Standard</option><option>Small</option><option>Large</option><option>XL</option></select></label><button class="reset" id="resetReq">Reset Requests</button>
+</div>
+<p id="reqWarning" role="status" class="scope-status" hidden></p>
+<div id="requestResults">
+<div class="kpis" id="requestCards"></div>
+<div class="grid2 requests-plots">
+<section class="panel"><div class="panelhead"><div><h3>Weekly observed coverage</h3><small>Select a calendar week to see its daily rates.</small></div><span id="weekBadge" class="pill"></span></div><div id="weekChart" class="svg-wrap"></div><p id="weeklyCaption" class="detailfoot"></p></section>
+<section class="panel"><div class="panelhead"><div><h3>Daily coverage</h3><small id="dailyTitle"></small></div><span class="pill">Selected week</span></div><div id="dayChart" class="svg-wrap"></div><p id="dailyCaption" class="detailfoot" aria-live="polite"></p></section>
+</div>
+<section class="panel below"><div class="panelhead"><div><h3>Compare feeds</h3><small id="feedScope"></small></div><span class="pill">Feeds may overlap</span></div><div id="feedRows" class="scroll"></div></section>
+</div>
+</section>
+<section id="notes" hidden aria-labelledby="notesTitle">
+<div class="heading"><h2 id="notesTitle">Topic Explorer</h2><span class="pill">Note-level analysis</span></div>
+<div class="toolbar">
+<label>From <input id="noteStart" type="date" value="2026-09-07"></label>
+<label>To <input id="noteEnd" type="date" value="2026-09-30"></label>
+<details class="picker"><summary id="topicSummary">Topics · All</summary><div class="pop"><div id="topics"></div><button id="clearTopics">Clear selection</button></div></details><button class="reset" id="resetNotes">Reset Notes</button>
+</div>
+<p id="topicScope" role="status" class="scope-status"></p>
+<div id="noteCards" class="kpis"></div>
+<div id="noteResults"></div>
+</section>
+<details class="scope"><summary>Data Scope and Validation</summary><p id="scopeData"></p><p>Requests count distinct posts within the selected feed after seven full days of follow-up. Feeds overlap and are not additive. A post with no supplied qualifying Note is an observed gap, not proof no Note exists on X.</p><p>Notes comparisons include classified Note text only. Ratings are cumulative snapshot opinions; the first system Helpful or Not Helpful status is a separate outcome. Missing or unusable status history and immature Notes are excluded from the seven-day completion denominator and reported separately. Time to first status is not publication time.</p><p>The Requests cutoff follows a teammate recommendation; the Status cutoff uses the conservative start of its scoring-run minute. Exact Notes and Ratings snapshot completion times and final Topic-map approval remain to be confirmed. These results describe the supplied data and support investigation, not causal claims.</p></details>
+</main>
+<script src="../data/dashboard_handoff/final-analysis/outputs/dashboard_browser_data.js"></script>
+<script>
+const real=window.DASHBOARD_DATA;
+if(!real)throw new Error('Local analysis bundle is missing. Run .venv/bin/python build_dashboard_browser_data.py');
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'N/A';
+const total=a=>a.reduce((x,y)=>x+y,0);
+const labels=real.topics;
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const feeds=['Standard','Small','Large','XL'];
+const dayMs=86400000, timestamp=d=>Date.parse(d+'T00:00:00Z');
+const reqCutoff=timestamp(real.requestCutoff.slice(0,10)), noteCutoff=timestamp(real.noteMaxDate);
+const dateKey=t=>new Date(t).toISOString().slice(0,10);
+const requestMap=new Map(real.requestDaily.map(row=>[row[0]+'|'+row[1],row]));
+const noteGroups=real.noteDaily.map(row=>({day:row[0],i:row[1],n:row[2],rated:row[3],h:row[4],s:row[5],nh:row[6],v:row[7],e:row[8],k:row[9],missing:row[10],hours:row[11]}));
+const defaultStart='2026-09-07', defaultEnd='2026-09-30';
+const dateText=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const dayText=t=>new Date(t).toLocaleDateString('en-US',{weekday:'short',day:'numeric',timeZone:'UTC'});
+const monday=t=>t-((new Date(t).getUTCDay()+6)%7)*dayMs;
+const card=(label,value,sub)=>'<div class="kpi"><div>'+label+'</div><strong>'+value+'</strong><small>'+sub+'</small></div>';
+const table=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([cells,active])=>'<tr'+(active?' class="active-row"':'')+'>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const fill=(w,color='')=>'<span class="fill '+color+'" style="width:'+Math.max(0,Math.min(100,w))+'%"></span>';
+const bar=(name,fill,value,detail='')=>'<div class="bar" title="'+escapeHTML(name+(detail?' · '+detail:''))+'"><span>'+escapeHTML(name)+'</span><div class="track" aria-hidden="true">'+fill+'</div><strong>'+value+'</strong></div>';
+const plotPanel=(title,body,desc='')=>'<section class="panel"><h3>'+title+'</h3>'+ (desc?'<small>'+desc+'</small>':'') +body+'</section>';
+const legend='<p class="legend"><span><i class="dot green"></i>Helpful</span><span><i class="dot amber"></i>Somewhat Helpful</span><span><i class="dot pink"></i>Not Helpful</span></p>';
+let selectedWeek=null, sortKey='n', sortDir=-1;
+function range(prefix){
+ const a=timestamp(el(prefix+'Start').value), b=timestamp(el(prefix+'End').value);
+ const min=timestamp(prefix==='req'?real.requestMinDate:real.noteMinDate),max=timestamp(prefix==='req'?real.requestMaxDate:real.noteMaxDate);
+ return Number.isFinite(a)&&Number.isFinite(b)&&a>=min&&b<=max&&a<=b?{a,b}:null;
+}
+function daily(t,r,f){
+ if(t<r.a||t>r.b||t>reqCutoff)return {t,n:0,k:0,pending:0,outside:true};
+ const row=requestMap.get(f+'|'+dateKey(t));
+ return row?{t,n:row[3],k:row[4],pending:row[5],cohort:row[2],outside:row[6]}:{t,n:0,k:0,pending:0,outside:true};
+}
+function buckets(r,f){
+ const weeks=[];
+ for(let t=monday(r.a);t<=r.b;t+=7*dayMs){
+  const days=Array.from({length:7},(_,i)=>daily(t+i*dayMs,r,f));
+  weeks.push({t,days,n:total(days.map(x=>x.n)),k:total(days.map(x=>x.k)),pending:total(days.map(x=>x.pending)),partial:t<r.a||t+6*dayMs>r.b});
+ }
+ return weeks;
+}
+function tooltip(d){
+ if(d.outside)return 'Outside selected dates';
+ if(!d.n)return fmt(d.pending)+' posts awaiting full follow-up';
+ return fmt(d.k)+' with a new Note / '+fmt(d.n)+' eligible posts';
+}
+function line(id, points, labelsFor, max, weekly, selected){
+ const W=610,H=212,L=43,R=20,T=24,B=38,width=W-L-R,height=H-T-B;
+ const xs=points.map((_,i)=>L+width*(i+.5)/points.length), y=p=>T+height*(1-p/max);
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="'+(weekly?'group':'img')+'" aria-label="'+(weekly?'Weekly observed coverage. Select a week.':'Daily coverage for the selected week')+'">';
+ for(let i=0;i<=4;i++){const p=max*i/4;svg+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(p)+'" y2="'+y(p)+'"/><text class="axislabel" x="'+(L-6)+'" y="'+(y(p)+4)+'" text-anchor="end">'+Math.round(p)+'%</text>'}
+ if(weekly){const i=points.findIndex(d=>d.t===selected), slot=width/points.length;if(i>=0)svg+='<rect class="select-bg" x="'+(xs[i]-slot*.42)+'" y="'+T+'" width="'+(slot*.84)+'" height="'+height+'" rx="6"/>'}
+ let path='',prev=false;
+ points.forEach((d,i)=>{if(!d.n){prev=false;return}path+=(prev?'L':'M')+xs[i]+' '+y(100*d.k/d.n)+' ';prev=true});
+ svg+='<path class="series" d="'+path+'"/>';
+ points.forEach((d,i)=>{
+  const x=xs[i], value=pct(d.k,d.n);
+  svg+='<g><title>'+escapeHTML(labelsFor(d)+' · '+value+' · '+tooltip(d))+'</title>';
+  if(d.n){const yy=y(100*d.k/d.n);svg+='<circle class="marker'+(d.t===selected?' activeMarker':'')+'" cx="'+x+'" cy="'+yy+'" r="5"/><text class="pointlabel" x="'+x+'" y="'+(yy-10)+'" text-anchor="middle">'+value+'</text>'}
+  else {svg+='<text class="axislabel" x="'+x+'" y="'+(T+height/2)+'" text-anchor="middle">'+(d.outside?'—':'N/A')+'</text>'}
+  svg+='<text class="axislabel" x="'+x+'" y="'+(H-18)+'" text-anchor="middle">'+escapeHTML(labelsFor(d))+'</text>';
+  if(weekly&&d.partial)svg+='<text class="axislabel" x="'+x+'" y="'+(H-4)+'" text-anchor="middle">Partial week</text>';
+  svg+='</g>';
+  if(weekly){const slot=width/points.length;svg+='<rect class="week-hit" role="button" tabindex="0" aria-pressed="'+(d.t===selected)+'" aria-label="'+escapeHTML('Select week of '+dateText(d.t)+', '+value)+'" data-week="'+d.t+'" x="'+(x-slot/2)+'" y="'+T+'" width="'+slot+'" height="'+(H-T)+'"><title>'+escapeHTML(tooltip(d))+'</title></rect>';}
+ });
+ el(id).innerHTML=svg+'</svg>';
+}
+function requests(){
+ const r=range('req'), f=el('feed').value;
+ el('reqWarning').hidden=!!r;el('requestResults').hidden=!r;
+ if(!r){el('reqWarning').textContent='Choose a valid date range within the supplied Requests snapshot.';return}
+ const w=buckets(r,f);
+ if(!w.some(d=>d.t===selectedWeek))selectedWeek=([ ...w ].reverse().find(d=>d.n)||w[w.length-1]).t;
+ const selected=w.find(d=>d.t===selectedWeek),n=total(w.map(d=>d.n)),k=total(w.map(d=>d.k)),pending=total(w.map(d=>d.pending));
+ el('requestCards').innerHTML=card('Observed coverage',pct(k,n),fmt(k)+' / '+fmt(n)+' eligible posts')+card('Eligible posts',fmt(n),fmt(pending)+' with incomplete follow-up')+card('No new Note observed',fmt(n-k),'Eligible posts with full follow-up');
+ const observedRates=[...w,...selected.days].filter(d=>d.n).map(d=>100*d.k/d.n);
+ const max=Math.max(20,Math.ceil((Math.max(0,...observedRates)+4)/20)*20);
+ line('weekChart',w,d=>dateText(d.t),max,true,selectedWeek);
+ line('dayChart',selected.days,d=>dayText(d.t),max,false,null);
+ const choose=b=>{selectedWeek=Number(b.dataset.week);requests();el('weekChart').querySelector('[data-week="'+selectedWeek+'"]').focus()};
+ el('weekChart').querySelectorAll('[data-week]').forEach(b=>{b.onclick=()=>choose(b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(b)}}});
+ el('weekBadge').textContent=w.length+' calendar weeks';
+ el('weeklyCaption').textContent=fmt(pending)+' posts awaiting full follow-up are outside the rate denominator.';
+ el('dailyTitle').textContent=dateText(selectedWeek)+' – '+dateText(selectedWeek+6*dayMs)+' · '+f+' feed';
+ el('dailyCaption').textContent=(selected.n?tooltip(selected)+'. ':'No post in this week has a complete seven-day window. ')+(selected.pending?fmt(selected.pending)+' still awaiting full follow-up. ':'')+'Hover over a day for its counts.';
+ el('feedScope').textContent='Week of '+dateText(selectedWeek)+' · seven-day follow-up';
+ el('feedRows').innerHTML=table(['Feed','Eligible posts','With new Note','No new Note','Coverage','Incomplete follow-up'],feeds.map(other=>{const d=buckets(r,other).find(x=>x.t===selectedWeek);return [[other,fmt(d.n),fmt(d.k),fmt(d.n-d.k),pct(d.k,d.n),fmt(d.pending)],other===f]}));
+}
+function topicRow(i,r){
+ const from=dateKey(r.a),to=dateKey(r.b),rows=noteGroups.filter(x=>x.i===i&&x.day>=from&&x.day<=to);
+ const sum=field=>total(rows.map(x=>x[field]));
+ const hours=rows.flatMap(x=>x.hours).sort((a,b)=>a-b);
+ const mid=Math.floor(hours.length/2),time=hours.length?+(hours.length%2?hours[mid]:(hours[mid-1]+hours[mid])/2).toFixed(2):null;
+ return {i,label:labels[i],n:sum('n'),rated:sum('rated'),h:sum('h'),s:sum('s'),nh:sum('nh'),v:sum('v'),e:sum('e'),k:sum('k'),missing:sum('missing'),time,hours};
+}
+function notes(){
+ const r=range('note'), chosen=[...el('topics').querySelectorAll('input:checked')].map(x=>+x.value);
+ el('topicSummary').textContent='Topics · '+(chosen.length?chosen.length+' selected':'All');
+ if(!r){el('topicScope').textContent='Choose a valid date range within the supplied Notes snapshot.';el('noteCards').innerHTML='';el('noteResults').innerHTML='';return}
+ const all=labels.map((_,i)=>topicRow(i,r)),visible=all.filter(x=>!chosen.length||chosen.includes(x.i));
+ const nAll=total(all.map(x=>x.n)),nVisible=total(visible.map(x=>x.n));
+ const scope=real.scopeDaily.filter(x=>x[0]>=dateKey(r.a)&&x[0]<=dateKey(r.b)),unclassified=total(scope.filter(x=>x[1]!=='classified').map(x=>x[2]));
+ el('topicScope').textContent=fmt(nVisible)+' Notes shown · '+fmt(nAll)+' with a substantive topic · '+fmt(unclassified)+' without one in the selected dates.';
+ if(!nVisible){el('noteCards').innerHTML='';el('noteResults').innerHTML='<p class="empty">No classified Notes in this selection. Change the dates or Topic selection.</p>';return}
+ const ratedTotal=total(visible.map(x=>x.rated)),completeTotal=total(visible.map(x=>x.k)),eligibleTotal=total(visible.map(x=>x.e));
+ el('noteCards').innerHTML=card('Notes in selected topics',fmt(nVisible),'Created in selected dates')+card('Notes with usable ratings',fmt(ratedTotal),pct(ratedTotal,nVisible)+' of selected Notes')+card('First status within 7 days',pct(completeTotal,eligibleTotal),fmt(completeTotal)+' / '+fmt(eligibleTotal)+' evaluable Notes; '+fmt(nVisible-eligibleTotal)+' not evaluable');
+ const W=900,H=300,L=62,R=28,T=24,B=55,maxN=Math.max(...all.map(x=>x.n));
+ const xMax=Math.max(30,Math.ceil(Math.max(...all.map(x=>x.e?100*x.k/x.e:0))*1.2/10)*10);
+ const yMax=Math.max(10,Math.ceil(Math.max(...all.map(x=>x.time||0))*1.2/5)*5);
+ const pooledHours=all.flatMap(x=>x.hours).sort((a,b)=>a-b),mid=Math.floor(pooledHours.length/2);
+ const benchmarkHours=pooledHours.length?(pooledHours.length%2?pooledHours[mid]:(pooledHours[mid-1]+pooledHours[mid])/2):0;
+ const benchmarkRate=100*total(all.map(x=>x.k))/Math.max(1,total(all.map(x=>x.e)));
+ const xx=v=>L+(W-L-R)*Math.min(1,Math.max(0,v/xMax)),yy=v=>H-B-(H-T-B)*Math.min(1,Math.max(0,v/yMax));
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Topic first-status completion versus median time">';
+ svg+='<rect class="zone" x="'+L+'" y="'+T+'" width="'+(xx(benchmarkRate)-L)+'" height="'+Math.max(0,yy(benchmarkHours)-T)+'"/><text x="'+(L+12)+'" y="'+(T+20)+'">Below cohort completion · longer wait</text>';
+ for(let i=0;i<=4;i++){const v=xMax*i/4;svg+='<line class="gridline" x1="'+xx(v)+'" y1="'+T+'" x2="'+xx(v)+'" y2="'+(H-B)+'"/><text x="'+xx(v)+'" y="'+(H-B+17)+'" text-anchor="middle">'+Math.round(v)+'%</text>'}
+ for(let i=0;i<=4;i++){const v=yMax*i/4;svg+='<line class="gridline" x1="'+L+'" y1="'+yy(v)+'" x2="'+(W-R)+'" y2="'+yy(v)+'"/><text x="'+(L-12)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+v.toFixed(v%1?1:0)+'</text>'}
+ svg+='<text class="axis-title" x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle">First status within 7 days →</text><text class="axis-title" transform="translate(16 '+(H/2)+') rotate(-90)" text-anchor="middle">Median hours to first status →</text>';
+ all.filter(x=>x.e&&x.time!==null).forEach(x=>{const selected=chosen.includes(x.i),dim=chosen.length&&!selected,radius=8+12*Math.sqrt(x.n/maxN),tip=x.label+' · '+fmt(x.n)+' Notes · '+pct(x.k,x.e)+' first status ('+fmt(x.k)+' / '+fmt(x.e)+' evaluable) · '+x.time+' median hours among '+fmt(x.k)+' completed Notes';svg+='<circle class="bubble'+(selected?' selected':dim?' dim':'')+'" data-topic="'+x.i+'" tabindex="0" role="button" aria-label="'+escapeHTML(tip)+'" cx="'+xx(x.k/x.e*100)+'" cy="'+yy(x.time)+'" r="'+radius+'"><title>'+escapeHTML(tip)+'</title></circle>'});
+ svg+='</svg>';
+ const ranked=[...all].sort((a,b)=>(a.e?a.k/a.e:1)-(b.e?b.k/b.e:1));
+ const list=ranked.map(x=>'<button class="priority-item" data-topic="'+x.i+'" aria-pressed="'+chosen.includes(x.i)+'"><span class="swatch"></span><span>'+escapeHTML(x.label)+'</span><small>'+pct(x.k,x.e)+' · '+(x.time===null?'N/A':x.time+' h')+'</small></button>').join('');
+ const byVolume=[...visible].sort((a,b)=>b.n-a.n),byRating=[...visible].sort((a,b)=>(b.n?b.rated/b.n:-1)-(a.n?a.rated/a.n:-1));
+ const pieColors=['#76bbff','#58d6bd','#f5bb71','#ef879d','#9f9af8','#5ad1ea','#c5dd79','#e6a2d7','#85a4fa'];
+ let pieAt=0;const pieStops=byVolume.map(x=>{const from=pieAt;pieAt+=x.n/nVisible*100;return pieColors[x.i%pieColors.length]+' '+from+'% '+pieAt+'%'}).join(',');
+ const volume='<div class="topic-pie-layout"><div class="topic-pie" role="img" aria-label="Share of selected Notes by topic" style="background:conic-gradient('+pieStops+')"></div><div class="topic-pie-legend">'+byVolume.map(x=>'<div class="pie-item"><span class="pie-swatch" style="background:'+pieColors[x.i%pieColors.length]+'"></span><span>'+escapeHTML(x.label)+'<strong>'+fmt(x.n)+' · '+pct(x.n,nVisible)+'</strong></span></div>').join('')+'</div></div>';
+ const ratingCoverage=byRating.map(x=>bar(x.label,fill(x.n?x.rated/x.n*100:0,'green'),pct(x.rated,x.n),fmt(x.rated)+' Notes with usable ratings / '+fmt(x.n)+' Notes; '+fmt(x.n-x.rated)+' without a usable rating')).join('');
+ const ratings=visible.map(x=>bar(x.label,x.v?fill(x.h/x.v*100,'green')+fill(x.s/x.v*100,'amber')+fill((x.v-x.h-x.s)/x.v*100,'pink'):'',fmt(x.v),fmt(x.v)+' valid ratings')).join('');
+ el('noteResults').innerHTML='<div class="priority-layout"><section class="panel"><div class="panelhead"><div><h3>Which topics may need attention?</h3><small>Each circle is a topic. Larger circles have more Notes. Hover for exact values.</small></div><span class="pill">Seven-day status</span></div><div class="priority-plot">'+svg+'</div><p class="matrix-note">Shading compares with all classified Notes in these dates; it is a guide for investigation. Median time includes only completed Notes.</p></section><section class="panel explore-panel"><h3>Explore topics</h3><p class="notes-hint">Ordered by seven-day completion. Click names or circles to compare.</p><div class="priority-key"><div><strong>'+fmt(nVisible)+'</strong><small>Notes in selected topics</small></div><div><strong>'+pct(completeTotal,eligibleTotal)+'</strong><small>7-day completion in selection</small></div></div><div class="priority-list" aria-label="Scrollable topic list">'+list+'</div></section></div><div class="notes-lower"><section class="panel"><h3>How are Notes distributed by topic?</h3><p class="notes-hint">Share of classified Notes in the selected dates.</p>'+volume+'</section><div class="notes-lower-right"><section class="panel"><h3>Which topics have usable ratings?</h3><p class="notes-hint">Share of Notes with at least one usable rating; hover for counts.</p><div class="bars">'+ratingCoverage+'</div></section><section class="panel rating-followup"><h3>How do rating categories differ?</h3><p class="notes-hint">Helpful, Somewhat Helpful, and Not Helpful among valid snapshot ratings. Counts at right.</p>'+legend+'<div class="bars">'+ratings+'</div></section></div></div>';
+ const toggle=b=>{const box=el('topics').querySelector('input[value="'+b.dataset.topic+'"]');box.checked=!box.checked;notes()};
+ el('noteResults').querySelectorAll('[data-topic]').forEach(b=>{b.onclick=()=>toggle(b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(b)}}});
+}
+function tab(isNotes){
+ el('requests').hidden=isNotes;el('notes').hidden=!isNotes;
+ el('reqTab').setAttribute('aria-pressed',String(!isNotes));el('noteTab').setAttribute('aria-pressed',String(isNotes));
+}
+el('topics').innerHTML=labels.map((name,i)=>'<label><input type="checkbox" value="'+i+'"> '+escapeHTML(name)+'</label>').join('');
+el('topics').onchange=notes;
+['noteStart','noteEnd'].forEach(id=>el(id).onchange=notes);
+['feed','reqStart','reqEnd'].forEach(id=>el(id).onchange=requests);
+el('reqTab').onclick=()=>tab(false);el('noteTab').onclick=()=>tab(true);
+el('clearTopics').onclick=()=>{el('topics').querySelectorAll('input').forEach(x=>x.checked=false);notes()};
+['reqStart','reqEnd'].forEach(id=>{el(id).min=real.requestMinDate;el(id).max=real.requestMaxDate});
+['noteStart','noteEnd'].forEach(id=>{el(id).min=real.noteMinDate;el(id).max=real.noteMaxDate});
+el('scopeData').textContent='Final-round v1 handoff: '+fmt(real.requestRows)+' Request × Feed rows, '+fmt(real.allNotes)+' supplied Notes, and '+fmt(real.classifiedNotes)+' classified Notes across '+labels.length+' topics. Requests cutoff: Sep 30, 2026 at 04:01 UTC; Status cutoff: Sep 30 at 03:59 UTC. Selected dates use UTC.';
+el('resetNotes').onclick=()=>{el('noteStart').value=real.noteMinDate;el('noteEnd').value=real.noteMaxDate;sortKey='n';sortDir=-1;el('clearTopics').click()};
+el('resetReq').onclick=()=>{selectedWeek=null;el('feed').value='Standard';el('reqStart').value=defaultStart;el('reqEnd').value=defaultEnd;requests()};
+el('noteStart').value=real.noteMinDate;el('noteEnd').value=real.noteMaxDate;
+requests();notes();
+</script>
+</html>
