@@ -253,3 +253,7 @@ outputs/dashboard/*
 !outputs/dashboard/ratings.parquet
 !outputs/dashboard/requests.parquet
 !outputs/dashboard/validation.json
+
+# Final round local data
+/data/dashboard_handoff/
+/final-analysis/outputs/
