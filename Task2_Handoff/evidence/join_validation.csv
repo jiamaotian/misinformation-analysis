@@ -1,0 +1,15 @@
+check,actual,expected,pass
+notes: nonblank keys,0,0,True
+notes: unique noteId,3137735,3137735,True
+status: nonblank keys,0,0,True
+status: unique noteId,3343818,3343818,True
+all Notes retained,3137735,3137735,True
+one output row per Note,3137735,3137735,True
+no lost Notes IDs,0,0,True
+no invented Notes IDs,0,0,True
+original Notes fields preserved,0,0,True
+all rating rows accounted for,235530477,235530477,True
+rating exclusions reconcile,0,0,True
+helpfulness categories reconcile,0,0,True
+matched and unmatched Status reconcile,3343818,3343818,True
+matched and unmatched Ratings reconcile,235530477,235530477,True

@@ -1,0 +1,113 @@
+{
+  "status": "pass",
+  "run_utc": "2026-12-04T03:32:55.641344+00:00",
+  "scope": "All rows and columns of the explicitly selected cleaned Notes Parquet; Ratings and Status from the selected ZIP directory. Original Notes ZIP members replaced, not appended. No date, topic or use_for_topics filters.",
+  "counts": {
+    "notes": 3137735,
+    "status": 3343818,
+    "ratings": 235530477,
+    "notes_with_status": 2897146,
+    "notes_without_status": 240589,
+    "notes_with_source_ratings": 2819736,
+    "notes_without_source_ratings": 317999,
+    "notes_with_usable_ratings": 2819736,
+    "status_creation_time_mismatches": 0,
+    "status_rows_without_notes": 446672,
+    "rating_rows_without_notes": 22767786,
+    "repeated_rating_key_groups": 0,
+    "excluded_repeated_key_rating_rows": 0,
+    "excluded_missing_key_rating_rows": 0,
+    "usable_rating_rows": 235530477
+  },
+  "checks": [
+    {
+      "check": "notes: nonblank keys",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "notes: unique noteId",
+      "actual": 3137735,
+      "expected": 3137735,
+      "pass": true
+    },
+    {
+      "check": "status: nonblank keys",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "status: unique noteId",
+      "actual": 3343818,
+      "expected": 3343818,
+      "pass": true
+    },
+    {
+      "check": "all Notes retained",
+      "actual": 3137735,
+      "expected": 3137735,
+      "pass": true
+    },
+    {
+      "check": "one output row per Note",
+      "actual": 3137735,
+      "expected": 3137735,
+      "pass": true
+    },
+    {
+      "check": "no lost Notes IDs",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "no invented Notes IDs",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "original Notes fields preserved",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "all rating rows accounted for",
+      "actual": 235530477,
+      "expected": 235530477,
+      "pass": true
+    },
+    {
+      "check": "rating exclusions reconcile",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "helpfulness categories reconcile",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "matched and unmatched Status reconcile",
+      "actual": 3343818,
+      "expected": 3343818,
+      "pass": true
+    },
+    {
+      "check": "matched and unmatched Ratings reconcile",
+      "actual": 235530477,
+      "expected": 235530477,
+      "pass": true
+    }
+  ],
+  "quality_review": "Integration verified using the supplied completed Notes cleaning output. This run preserves upstream cleaning decisions; source completeness and downstream analysis eligibility remain separate questions.",
+  "input_directory": "C:\\Users\\julia\\dso576\\misinformation-analysis\\Cleaned_data_final",
+  "duckdb_version": "1.5.6",
+  "notes_source": "C:\\Users\\julia\\dso576\\misinformation-analysis\\Cleaned_data_final\\notes_text_clean.parquet",
+  "notes_source_sha256": "14cd6e7d4b1015f14af025add4da3a7e1ecba9040477c9d7d4acd9428f16ccf3"
+}

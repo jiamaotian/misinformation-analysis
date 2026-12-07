@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "all_packaged_core_fingerprints_verified": true,
+  "notes_rows": 3137735,
+  "source_rating_rows": 235530477,
+  "notes_columns": 89,
+  "notes_status_view_columns": 73,
+  "detail_view_columns": 121,
+  "detail_view_materialized": false,
+  "analysis_performed": false
+}

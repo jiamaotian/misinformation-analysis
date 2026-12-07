@@ -1,0 +1,130 @@
+[
+  {
+    "archive": "batSignals-20261203T231256Z-1-001.zip",
+    "member": "batSignals/batSignals-00000.parquet",
+    "bytes": 81692687,
+    "crc32": "4f750b5a",
+    "disposition": "outside_task_2_scope"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00000.parquet",
+    "bytes": 855194749,
+    "crc32": "dbf3587e",
+    "disposition": "included"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00004.parquet",
+    "bytes": 3803779,
+    "crc32": "7227af50",
+    "disposition": "included"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00003.parquet",
+    "bytes": 3858909,
+    "crc32": "f8dbbc84",
+    "disposition": "included"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00001.parquet",
+    "bytes": 3881062,
+    "crc32": "490715a8",
+    "disposition": "included"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00002.parquet",
+    "bytes": 3838718,
+    "crc32": "d5ba2ac9",
+    "disposition": "included"
+  },
+  {
+    "archive": "noteStatusHistory-20261203T231328Z-1-001.zip",
+    "member": "noteStatusHistory/noteStatusHistory-00000.parquet",
+    "bytes": 182844277,
+    "crc32": "626a462b",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-001.zip",
+    "member": "ratings/ratings-00005.parquet",
+    "bytes": 1258955566,
+    "crc32": "3b764852",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-001.zip",
+    "member": "ratings/ratings-00008.parquet",
+    "bytes": 490029272,
+    "crc32": "000905cd",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-002.zip",
+    "member": "ratings/ratings-00006.parquet",
+    "bytes": 1266274672,
+    "crc32": "151c6519",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-003.zip",
+    "member": "ratings/ratings-00004.parquet",
+    "bytes": 1308169521,
+    "crc32": "2931a13f",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-004.zip",
+    "member": "ratings/ratings-00006.parquet(1)",
+    "bytes": 1266274672,
+    "crc32": "151c6519",
+    "disposition": "excluded_identical_download_copy",
+    "duplicate_of": "ratings-20261203T231330Z-1-002.zip/ratings/ratings-00006.parquet",
+    "sha256": "4fbc75612a9a79ef4871c4b6cc4dc9a091a1722fe4eb47744c91eead90cec30a"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-005.zip",
+    "member": "ratings/ratings-00003.parquet",
+    "bytes": 1360784054,
+    "crc32": "7a6f4459",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-006.zip",
+    "member": "ratings/ratings-00007.parquet",
+    "bytes": 1273142544,
+    "crc32": "d4ba3ac2",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-007.zip",
+    "member": "ratings/ratings-00001.parquet",
+    "bytes": 1299015959,
+    "crc32": "e5131543",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-008.zip",
+    "member": "ratings/ratings-00002.parquet",
+    "bytes": 1329786206,
+    "crc32": "23cf1c0d",
+    "disposition": "included"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-009.zip",
+    "member": "ratings/ratings-00000.parquet",
+    "bytes": 1241813959,
+    "crc32": "561fe6c9",
+    "disposition": "included"
+  },
+  {
+    "archive": "userEnrollment-20261203T231332Z-1-001.zip",
+    "member": "userEnrollment/userEnrollment-00000.parquet",
+    "bytes": 80322157,
+    "crc32": "2cd7d27b",
+    "disposition": "outside_task_2_scope"
+  }
+]

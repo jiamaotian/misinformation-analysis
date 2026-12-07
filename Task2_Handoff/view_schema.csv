@@ -1,0 +1,122 @@
+ordinal,field,type,origin
+1,noteId,VARCHAR,Notes source
+2,tweetId,VARCHAR,Notes source
+3,createdAt,TIMESTAMP WITH TIME ZONE,Notes source
+4,classification,VARCHAR,Notes source
+5,isMediaNote,VARCHAR,Notes source
+6,isCollaborativeNote,VARCHAR,Notes source
+7,source_file,VARCHAR,Notes source
+8,summary_raw,VARCHAR,Notes source
+9,had_html_entities,BOOLEAN,Notes source
+10,had_extra_whitespace,BOOLEAN,Notes source
+11,summary_clean,VARCHAR,Notes source
+12,urls,VARCHAR,Notes source
+13,n_urls,BIGINT,Notes source
+14,source_domains,VARCHAR,Notes source
+15,text_no_urls,VARCHAR,Notes source
+16,topic_text,VARCHAR,Notes source
+17,char_len,BIGINT,Notes source
+18,word_count,BIGINT,Notes source
+19,lang,VARCHAR,Notes source
+20,lang_conf,DOUBLE,Notes source
+21,too_short,BOOLEAN,Notes source
+22,had_replacement_char,BOOLEAN,Notes source
+23,is_placeholder,BOOLEAN,Notes source
+24,is_empty,BOOLEAN,Notes source
+25,is_url_only,BOOLEAN,Notes source
+26,is_note_not_needed,BOOLEAN,Notes source
+27,text_hash,VARCHAR,Notes source
+28,duplicate_noteId,BOOLEAN,Notes source
+29,dup_text_group_size,BIGINT,Notes source
+30,is_first_of_dup_text,BOOLEAN,Notes source
+31,use_for_topics,BOOLEAN,Notes source
+32,status_noteId,VARCHAR,Status/check from main table
+33,status_noteAuthorParticipantId,VARCHAR,Status/check from main table
+34,status_createdAtMillis,BIGINT,Status/check from main table
+35,status_timestampMillisOfFirstNonNMRStatus,BIGINT,Status/check from main table
+36,status_firstNonNMRStatus,VARCHAR,Status/check from main table
+37,status_timestampMillisOfCurrentStatus,BIGINT,Status/check from main table
+38,status_currentStatus,VARCHAR,Status/check from main table
+39,status_timestampMillisOfLatestNonNMRStatus,BIGINT,Status/check from main table
+40,status_mostRecentNonNMRStatus,VARCHAR,Status/check from main table
+41,status_timestampMillisOfStatusLock,BIGINT,Status/check from main table
+42,status_lockedStatus,VARCHAR,Status/check from main table
+43,status_timestampMillisOfRetroLock,BIGINT,Status/check from main table
+44,status_currentCoreStatus,VARCHAR,Status/check from main table
+45,status_currentExpansionStatus,VARCHAR,Status/check from main table
+46,status_currentGroupStatus,VARCHAR,Status/check from main table
+47,status_currentDecidedBy,VARCHAR,Status/check from main table
+48,status_currentModelingGroup,BIGINT,Status/check from main table
+49,status_timestampMillisOfMostRecentStatusChange,BIGINT,Status/check from main table
+50,status_timestampMillisOfNmrDueToMinStableCrhTime,BIGINT,Status/check from main table
+51,status_currentMultiGroupStatus,VARCHAR,Status/check from main table
+52,status_currentModelingMultiGroup,BIGINT,Status/check from main table
+53,status_timestampMinuteOfFinalScoringOutput,BIGINT,Status/check from main table
+54,status_timestampMillisOfFirstNmrDueToMinStableCrhTime,BIGINT,Status/check from main table
+55,status_timestampMillisAbovePcrhThreshold,BIGINT,Status/check from main table
+56,status_createdAtMillis_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+57,status_timestampMillisOfFirstNonNMRStatus_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+58,status_timestampMillisOfCurrentStatus_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+59,status_timestampMillisOfLatestNonNMRStatus_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+60,status_timestampMillisOfStatusLock_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+61,status_timestampMillisOfRetroLock_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+62,status_timestampMillisOfMostRecentStatusChange_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+63,status_timestampMillisOfNmrDueToMinStableCrhTime_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+64,status_timestampMillisOfFirstNmrDueToMinStableCrhTime_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+65,status_timestampMillisAbovePcrhThreshold_utc,TIMESTAMP WITH TIME ZONE,Status/check from main table
+66,status_pcrh_state,VARCHAR,Status/check from main table
+67,status__source_file,VARCHAR,Status/check from main table
+68,status__source_member,VARCHAR,Status/check from main table
+69,status__source_row,BIGINT,Status/check from main table
+70,status__raw_values,"MAP(VARCHAR, VARCHAR)",Status/check from main table
+71,status__changed_mask,UBIGINT,Status/check from main table
+72,status_observed,BOOLEAN,Status/check from main table
+73,status_creation_time_matches,BOOLEAN,Status/check from main table
+74,rating_noteId,VARCHAR,Rating source or documented row check
+75,rating_raterParticipantId,VARCHAR,Rating source or documented row check
+76,rating_createdAtMillis,BIGINT,Rating source or documented row check
+77,rating_version,BIGINT,Rating source or documented row check
+78,rating_agree,BOOLEAN,Rating source or documented row check
+79,rating_disagree,BOOLEAN,Rating source or documented row check
+80,rating_helpful,BOOLEAN,Rating source or documented row check
+81,rating_notHelpful,BOOLEAN,Rating source or documented row check
+82,rating_helpfulnessLevel,VARCHAR,Rating source or documented row check
+83,rating_helpfulOther,BOOLEAN,Rating source or documented row check
+84,rating_helpfulInformative,BOOLEAN,Rating source or documented row check
+85,rating_helpfulClear,BOOLEAN,Rating source or documented row check
+86,rating_helpfulEmpathetic,BOOLEAN,Rating source or documented row check
+87,rating_helpfulGoodSources,BOOLEAN,Rating source or documented row check
+88,rating_helpfulUniqueContext,BOOLEAN,Rating source or documented row check
+89,rating_helpfulAddressesClaim,BOOLEAN,Rating source or documented row check
+90,rating_helpfulImportantContext,BOOLEAN,Rating source or documented row check
+91,rating_helpfulUnbiasedLanguage,BOOLEAN,Rating source or documented row check
+92,rating_notHelpfulOther,BOOLEAN,Rating source or documented row check
+93,rating_notHelpfulIncorrect,BOOLEAN,Rating source or documented row check
+94,rating_notHelpfulSourcesMissingOrUnreliable,BOOLEAN,Rating source or documented row check
+95,rating_notHelpfulOpinionSpeculationOrBias,BOOLEAN,Rating source or documented row check
+96,rating_notHelpfulMissingKeyPoints,BOOLEAN,Rating source or documented row check
+97,rating_notHelpfulOutdated,BOOLEAN,Rating source or documented row check
+98,rating_notHelpfulHardToUnderstand,BOOLEAN,Rating source or documented row check
+99,rating_notHelpfulArgumentativeOrBiased,BOOLEAN,Rating source or documented row check
+100,rating_notHelpfulOffTopic,BOOLEAN,Rating source or documented row check
+101,rating_notHelpfulSpamHarassmentOrAbuse,BOOLEAN,Rating source or documented row check
+102,rating_notHelpfulIrrelevantSources,BOOLEAN,Rating source or documented row check
+103,rating_notHelpfulOpinionSpeculation,BOOLEAN,Rating source or documented row check
+104,rating_notHelpfulNoteNotNeeded,BOOLEAN,Rating source or documented row check
+105,rating_ratedOnTweetId,VARCHAR,Rating source or documented row check
+106,rating_ratingSourceBucketed,VARCHAR,Rating source or documented row check
+107,rating_suggestion,VARCHAR,Rating source or documented row check
+108,rating_suggestionId,VARCHAR,Rating source or documented row check
+109,rating_createdAtMillis_utc,TIMESTAMP WITH TIME ZONE,Rating source or documented row check
+110,rating_suggestion_trimmed,VARCHAR,Rating source or documented row check
+111,rating__source_file,VARCHAR,Rating source or documented row check
+112,rating__source_member,VARCHAR,Rating source or documented row check
+113,rating__source_row,BIGINT,Rating source or documented row check
+114,rating__changed_mask,UBIGINT,Rating source or documented row check
+115,rating_observed,BOOLEAN,Rating source or documented row check
+116,rating_key_state,VARCHAR,Rating source or documented row check
+117,rating_key_usable,BOOLEAN,Rating source or documented row check
+118,rating_helpfulness_level_valid,BOOLEAN,Rating source or documented row check
+119,rating_time_state,VARCHAR,Rating source or documented row check
+120,hours_since_note_creation,DOUBLE,Rating source or documented row check
+121,rating_before_note_flag,BOOLEAN,Rating source or documented row check

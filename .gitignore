@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Julia integration: large generated tables and extracted source cache
+/outputs/julia_integration*/
+/Task2_Handoff/data/
+/Cleaned_data_final/
+/main_data_review_uf6k0ast/
+
+# Keep the analysis notebook while excluding generated tables.
+!/outputs/julia_integration_final/
+/outputs/julia_integration_final/*
+!/outputs/julia_integration_final/notes_intergrated.ipynb

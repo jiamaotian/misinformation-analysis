@@ -1,5 +1,21 @@
 # Community Notes data cleaning
 
+Julia's official Task 2 delivery is now in [Task2_Handoff](Task2_Handoff/README.md):
+the validated Note-level dataset, separate rating sources, portable DuckDB JOIN
+views and verification evidence. The optional giant detail export was stopped;
+it is not a completed delivery.
+
+For Julia's task 2 using Euan's `Cleaned_data_final/notes_text_clean.parquet`
+and the Ratings/Status ZIP release, see
+[Joins and integration](JOINS_AND_INTEGRATION.md). Follow its rerun command to
+retain every supplied Note and attach Ratings and Status without multiplying
+rows. The current output directory is `outputs/julia_integration_euan_notes/`.
+This workflow is separate from the older
+`cleaned_v2/` pipeline described below.
+
+For the join logic, all 58 added fields and downstream metric definitions, see
+[Notes JOIN and analysis guide](JOIN_LOGIC_AND_ANALYSIS_GUIDE.md).
+
 This project creates reproducible, analysis-ready data for an **Observed
 Coverage and Response-Time Monitor**. It uses the public X Community Notes data
 for Note Requests, Notes, Ratings, and Note Status History.

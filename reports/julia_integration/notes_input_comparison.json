@@ -1,0 +1,18 @@
+{
+  "new_input_rows": 3137735,
+  "new_input_unique_note_ids": 3137735,
+  "new_input_missing_note_ids": 0,
+  "use_for_topics_true": 1505086,
+  "use_for_topics_false": 1632649,
+  "use_for_topics_null": 0,
+  "new_input": "C:\\Users\\julia\\dso576\\misinformation-analysis\\Cleaned_data_final\\notes_text_clean.parquet",
+  "previous_output": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_final\\notes_integrated.parquet",
+  "previous_output_rows": 3137735,
+  "added_note_ids": 0,
+  "removed_note_ids": 0,
+  "creation_timestamp_differences": 0,
+  "tweet_id_value_differences": 8,
+  "tweet_id_null_to_empty_string": 8,
+  "integration_filters_on_notes": [],
+  "policy": "Preserve the selected cleaned input exactly, including empty tweet IDs and use_for_topics=False rows; join on noteId only."
+}

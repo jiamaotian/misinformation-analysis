@@ -1,0 +1,131 @@
+{
+  "status": "ready",
+  "files": [
+    {
+      "role": "notes",
+      "path": "data/notes_integrated.parquet",
+      "bytes": 1819947244,
+      "sha256": "e1e507e030a03cfd7f6fb1e3fbf1d73971c6fc20e497afb593948e10033e83e6"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00005.parquet",
+      "bytes": 1258955566,
+      "crc32": "3b764852"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00008.parquet",
+      "bytes": 490029272,
+      "crc32": "000905cd"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00006.parquet",
+      "bytes": 1266274672,
+      "crc32": "151c6519"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00004.parquet",
+      "bytes": 1308169521,
+      "crc32": "2931a13f"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00003.parquet",
+      "bytes": 1360784054,
+      "crc32": "7a6f4459"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00007.parquet",
+      "bytes": 1273142544,
+      "crc32": "d4ba3ac2"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00001.parquet",
+      "bytes": 1299015959,
+      "crc32": "e5131543"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00002.parquet",
+      "bytes": 1329786206,
+      "crc32": "23cf1c0d"
+    },
+    {
+      "role": "ratings",
+      "path": "data/ratings/ratings-00000.parquet",
+      "bytes": 1241813959,
+      "crc32": "561fe6c9"
+    },
+    {
+      "role": "requests_archive",
+      "path": "data/requests/batSignals-20261203T231256Z-1-001.zip",
+      "bytes": 81124264,
+      "sha256": "6b3e828a3e702443cfdf2d70b1e971e4957a69c36b6accc4e773d27dd68b94d1",
+      "task2_validation": "Copy integrity only; Requests eligibility, keys, coverage join and metrics belong to Task 4."
+    }
+  ],
+  "notes_source_columns": [
+    "noteId",
+    "tweetId",
+    "createdAt",
+    "classification",
+    "isMediaNote",
+    "isCollaborativeNote",
+    "source_file",
+    "summary_raw",
+    "had_html_entities",
+    "had_extra_whitespace",
+    "summary_clean",
+    "urls",
+    "n_urls",
+    "source_domains",
+    "text_no_urls",
+    "topic_text",
+    "char_len",
+    "word_count",
+    "lang",
+    "lang_conf",
+    "too_short",
+    "had_replacement_char",
+    "is_placeholder",
+    "is_empty",
+    "is_url_only",
+    "is_note_not_needed",
+    "text_hash",
+    "duplicate_noteId",
+    "dup_text_group_size",
+    "is_first_of_dup_text",
+    "use_for_topics"
+  ],
+  "source_counts": {
+    "notes": 3137735,
+    "status": 3343818,
+    "ratings": 235530477,
+    "notes_with_status": 2897146,
+    "notes_without_status": 240589,
+    "notes_with_source_ratings": 2819736,
+    "notes_without_source_ratings": 317999,
+    "notes_with_usable_ratings": 2819736,
+    "status_creation_time_mismatches": 0,
+    "status_rows_without_notes": 446672,
+    "rating_rows_without_notes": 22767786,
+    "repeated_rating_key_groups": 0,
+    "excluded_repeated_key_rating_rows": 0,
+    "excluded_missing_key_rating_rows": 0,
+    "usable_rating_rows": 235530477
+  },
+  "base_validation": "evidence/validation_summary.json",
+  "rating_key_validation": {
+    "missing_key_rows": 0,
+    "repeated_key_groups": 0,
+    "scope": "All nine fingerprint-matched Ratings shards"
+  },
+  "materialized_grain": "One row per Note; 3,137,735 Notes and 89 columns.",
+  "on_demand_grain": "One matched rating per row, or one NULL-rating row per unrated Note; 121 columns; not materialized.",
+  "analysis_performed": false
+}

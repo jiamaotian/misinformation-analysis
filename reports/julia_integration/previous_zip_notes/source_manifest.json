@@ -1,0 +1,107 @@
+[
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00000.parquet",
+    "bytes": 855194749,
+    "crc32": "dbf3587e",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\notes\\notes-00000.parquet"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00004.parquet",
+    "bytes": 3803779,
+    "crc32": "7227af50",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\notes\\notes-00004.parquet"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00003.parquet",
+    "bytes": 3858909,
+    "crc32": "f8dbbc84",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\notes\\notes-00003.parquet"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00001.parquet",
+    "bytes": 3881062,
+    "crc32": "490715a8",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\notes\\notes-00001.parquet"
+  },
+  {
+    "archive": "notes-20261203T231322Z-1-001.zip",
+    "member": "notes/notes-00002.parquet",
+    "bytes": 3838718,
+    "crc32": "d5ba2ac9",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\notes\\notes-00002.parquet"
+  },
+  {
+    "archive": "noteStatusHistory-20261203T231328Z-1-001.zip",
+    "member": "noteStatusHistory/noteStatusHistory-00000.parquet",
+    "bytes": 182844277,
+    "crc32": "626a462b",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\noteStatusHistory\\noteStatusHistory-00000.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-001.zip",
+    "member": "ratings/ratings-00005.parquet",
+    "bytes": 1258955566,
+    "crc32": "3b764852",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00005.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-001.zip",
+    "member": "ratings/ratings-00008.parquet",
+    "bytes": 490029272,
+    "crc32": "000905cd",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00008.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-002.zip",
+    "member": "ratings/ratings-00006.parquet",
+    "bytes": 1266274672,
+    "crc32": "151c6519",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00006.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-003.zip",
+    "member": "ratings/ratings-00004.parquet",
+    "bytes": 1308169521,
+    "crc32": "2931a13f",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00004.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-005.zip",
+    "member": "ratings/ratings-00003.parquet",
+    "bytes": 1360784054,
+    "crc32": "7a6f4459",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00003.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-006.zip",
+    "member": "ratings/ratings-00007.parquet",
+    "bytes": 1273142544,
+    "crc32": "d4ba3ac2",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00007.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-007.zip",
+    "member": "ratings/ratings-00001.parquet",
+    "bytes": 1299015959,
+    "crc32": "e5131543",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00001.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-008.zip",
+    "member": "ratings/ratings-00002.parquet",
+    "bytes": 1329786206,
+    "crc32": "23cf1c0d",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00002.parquet"
+  },
+  {
+    "archive": "ratings-20261203T231330Z-1-009.zip",
+    "member": "ratings/ratings-00000.parquet",
+    "bytes": 1241813959,
+    "crc32": "561fe6c9",
+    "path": "C:\\Users\\julia\\dso576\\misinformation-analysis\\outputs\\julia_integration_inputs\\ratings\\ratings-00000.parquet"
+  }
+]
